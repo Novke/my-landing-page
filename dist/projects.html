@@ -461,6 +461,47 @@
             pointer-events: none;
         }
 
+        /* Section intro under a section title */
+        .section-intro {
+            color: var(--gray-400);
+            line-height: 1.7;
+            margin: -1rem 0 2rem;
+            max-width: 820px;
+        }
+
+        /* Screenshot strip: desktop shot + phone shot of equal height */
+        .project-shots {
+            display: grid;
+            grid-template-columns: 2fr 0.58fr;
+            gap: 0.9rem;
+            margin-bottom: 0.6rem;
+            align-items: start;
+        }
+
+        .project-shots a {
+            display: block;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(212, 162, 78, 0.2);
+            transition: border-color 0.2s ease;
+        }
+
+        .project-shots a:hover {
+            border-color: rgba(212, 162, 78, 0.5);
+        }
+
+        .project-shots img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .project-shots-note {
+            color: var(--gray-500);
+            font-size: 0.78rem;
+            margin-bottom: 1.5rem;
+        }
+
         /* Footer */
         footer {
             text-align: center;
@@ -531,6 +572,15 @@
             .feature-list {
                 grid-template-columns: 1fr;
             }
+
+            .project-shots {
+                grid-template-columns: 1fr;
+            }
+
+            .project-shots .shot-phone {
+                max-width: 240px;
+                margin: 0 auto;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -543,6 +593,7 @@
             }
         }
     </style>
+    <script defer src="https://analytics.trif.rs/script.js" data-website-id="9fbc33d1-c56d-4f40-b0f8-1f7c87a1941d" data-domains="novica.trif.rs"></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -564,11 +615,303 @@
     <!-- Page Hero -->
     <div class="page-hero">
         <h1 class="page-title">Projects</h1>
-        <p class="page-subtitle">A collection of professional work, personal projects, and research endeavors</p>
+        <p class="page-subtitle">Agentic engineering, client platforms, startup and enterprise work, personal projects and research</p>
     </div>
 
     <!-- Main Content -->
     <main>
+        <!-- Agentic Engineering -->
+        <section>
+            <h2 class="section-title">Agentic Engineering</h2>
+            <p class="section-intro">
+                Since 2026 I build production systems with many Claude Code agents working in parallel from written specs, while I
+                design, review and merge. These are the tools I built to supervise them and to verify what they write.
+            </p>
+
+            <!-- GitGud -->
+            <div class="project-card fade-in">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.12), rgba(114, 47, 55, 0.12));">
+                    <div class="project-icon" style="background: rgba(212, 162, 78, 0.1);"><img src="assets/img/icon-git-branch-ivory.svg" alt="Git branch icon" style="max-width: 55%; max-height: 55%;"></div>
+                    <div class="project-header-info">
+                        <h3 class="project-title">GitGud</h3>
+                        <p class="project-meta">Agentic Development Environment | Desktop + Android, April 2026 &ndash; Present</p>
+                    </div>
+                    <span class="project-status status-live">Daily Driver</span>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        One place where a single developer launches, supervises, reviews and merges the work of many Claude Code agents
+                        running on remote servers or the local machine, from a desktop or an Android phone. It started in April 2026 as a Git
+                        GUI and grew into what the Agentic Software Engineering literature calls an <em>Agent Command Environment</em>. I develop
+                        it from inside itself (agents are launched, tracked and code-reviewed in GitGud), and the platforms in the next section
+                        were built with it. <strong>~240k lines</strong> (Rust ~57k, TypeScript ~170k), <strong>977 commits</strong>,
+                        <strong>223 merged pull requests</strong> and 39 releases in seven months, plus a second app from the same codebase
+                        (Lit, a lightweight local Git client).
+                    </p>
+                    <div class="project-shots">
+                        <a href="assets/img/gitgud/gitgud-plan-timeline.jpg" target="_blank" rel="noopener">
+                            <img src="assets/img/gitgud/gitgud-plan-timeline.jpg" width="2160" height="1350" loading="lazy"
+                                 alt="GitGud desktop: a project plan on a timeline, items owned by agents, by me and by outside parties, with deadlines, dependencies and pull requests">
+                        </a>
+                        <a class="shot-phone" href="assets/img/gitgud/gitgud-phone-plan.jpg" target="_blank" rel="noopener">
+                            <img src="assets/img/gitgud/gitgud-phone-plan.jpg" width="780" height="1688" loading="lazy"
+                                 alt="GitGud on Android: the same plan, with what waits for me and a pull request to review">
+                        </a>
+                    </div>
+                    <p class="project-shots-note">
+                        The project plan on the desktop and on the phone: each item moves through agent and human steps, and I see what
+                        waits for me. Screens from the browser build with demo data; the UI is in Serbian.
+                        <a href="assets/img/gitgud/gitgud-plan-flow.jpg" class="project-link" target="_blank" rel="noopener" style="font-size: 0.78rem;">Flow view &rarr;</a>
+                    </p>
+                    <div class="project-features">
+                        <h4>Highlights</h4>
+                        <ul class="feature-list">
+                            <li>Claude Code as a managed runtime over pooled SSH (stream-json sessions)</li>
+                            <li>Cross-device session ownership: follow mode and safe take-over</li>
+                            <li>Fork-free <code>/proc</code> agent probe: 0.79 s &rarr; 13 ms on a 250-process host</li>
+                            <li>Permission layer: hooks, auto-mode classifier, production marks</li>
+                            <li>Status derived from facts: Branch &rarr; Push &rarr; PR &rarr; Checks &rarr; Merge</li>
+                            <li>Review window for agent-written PRs, with a JDK-compiler code index</li>
+                            <li>Project plan with agent steps, mini-steps and an automation supervisor</li>
+                            <li>Spot-interruption watcher that resumes mid-turn agents</li>
+                            <li>XChaCha20-Poly1305 vault on OS keyring / Android Keystore</li>
+                            <li>Self-hosted CI runner, dev/stable channels, emulator smoke tests</li>
+                        </ul>
+                    </div>
+                    <div class="project-tags">
+                        <span class="project-tag">Tauri 2</span>
+                        <span class="project-tag">Rust / Tokio</span>
+                        <span class="project-tag">TypeScript / React</span>
+                        <span class="project-tag">Android (Kotlin)</span>
+                        <span class="project-tag">Claude Code Internals</span>
+                        <span class="project-tag">Multi-Agent Orchestration</span>
+                        <span class="project-tag">SSH (russh)</span>
+                        <span class="project-tag">GitHub &amp; Azure DevOps APIs</span>
+                        <span class="project-tag">Release Engineering</span>
+                    </div>
+                    <div class="project-links">
+                        <span class="project-link disabled">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            Private repository &middot; live demo on request
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verifying agent-written code -->
+            <div class="project-card fade-in">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(201, 138, 148, 0.1), rgba(212, 162, 78, 0.05));">
+                    <div class="project-icon" style="background: rgba(201, 138, 148, 0.1);"><img src="assets/img/icon-shield-check-ivory.svg" alt="Shield with check mark icon" style="max-width: 55%; max-height: 55%;"></div>
+                    <div class="project-header-info">
+                        <h3 class="project-title">Verifying Agent-Written Code</h3>
+                        <p class="project-meta">Tryout &middot; independent AI UI tester &middot; real-browser probe</p>
+                    </div>
+                    <span class="project-status status-personal">Tooling</span>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        When agents write the code, the bottleneck moves to checking it. Every slice of the platforms below passes an
+                        end-to-end suite and an independent AI tester before its pull request reaches my review, and the client tries it on
+                        staging through <strong>Tryout</strong>: a trial layer I built that attaches to any web app with <strong>zero lines of
+                        code in the app</strong>. It is a small Spring Boot service plus a single-file web component that Nginx injects into
+                        staging pages only, drawing in its own shadow-DOM layer, so production never knows it exists.
+                    </p>
+                    <div class="project-features">
+                        <h4>Highlights</h4>
+                        <ul class="feature-list">
+                            <li>Guided client trial with per-step confirmation and &ldquo;show me where&rdquo;</li>
+                            <li>Remarks from any screen, e-mailed to the author</li>
+                            <li>Questions for the client anchored to fields on the page</li>
+                            <li>Author overview with remark states and Markdown export</li>
+                            <li>Identity from the app's own &ldquo;who am I&rdquo; endpoint or Nginx auth</li>
+                            <li>AI UI tester: a Claude subagent walks written scenarios in headless Chromium (Playwright MCP)</li>
+                            <li>Reports with screenshots, a mandatory gate before a PR is ready</li>
+                            <li>Second pass in a real Chrome on a separate machine, with a ledger of who caught what</li>
+                        </ul>
+                    </div>
+                    <div class="project-tags">
+                        <span class="project-tag">Spring Boot</span>
+                        <span class="project-tag">Web Components / Shadow DOM</span>
+                        <span class="project-tag">Nginx</span>
+                        <span class="project-tag">Playwright</span>
+                        <span class="project-tag">Claude Subagents</span>
+                        <span class="project-tag">MCP</span>
+                        <span class="project-tag">QA Automation</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Platforms built with AI agents -->
+        <section>
+            <h2 class="section-title">Platforms Built with AI Agents</h2>
+            <p class="section-intro">
+                Three systems for real users, each designed by me (requirements, architecture, specs, UI plans) and implemented by
+                supervised Claude Code agents, with every pull request tested and reviewed before merge.
+            </p>
+
+            <!-- GFS -->
+            <div class="project-card fade-in">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.1), rgba(212, 162, 78, 0.05));">
+                    <div class="project-icon" style="background: rgba(212, 162, 78, 0.1);"><img src="assets/img/gf-subotica-mono-ivory.svg" alt="Faculty of Civil Engineering Subotica logo"></div>
+                    <div class="project-header-info">
+                        <h3 class="project-title">GFS - Teaching Platform</h3>
+                        <p class="project-meta">Faculty of Civil Engineering Subotica, University of Novi Sad | October 2024 &ndash; Present</p>
+                    </div>
+                    <span class="project-status status-live">Live</span>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Started as a small grade-tracking app for my own courses and, in autumn 2026, grew into a full teaching platform that
+                        the faculty uses in its courses: live interactive lectures with questions on students' phones, a LaTeX task bank that
+                        Claude fills over MCP under my review, tasks handed out and graded during class, Moodle sign-in over LTI 1.3, and a
+                        student app with practice, materials, timetable and push notifications. By November 2026: <strong>10 live sessions with
+                        106 participants and 600+ answers</strong>, and <strong>223 reviewed task variants</strong> in the bank.
+                        ~120k lines of application code with ~120k lines of tests, 147 merged pull requests.
+                    </p>
+                    <div class="project-features">
+                        <h4>Highlights</h4>
+                        <ul class="feature-list">
+                            <li>Live lectures over STOMP/WebSocket, server as the single source of truth</li>
+                            <li>Slide builder with in-browser PowerPoint (OOXML) and PDF import</li>
+                            <li>Sandboxed TeX Live rendering (no network, read-only, capped)</li>
+                            <li>MCP server in the backend (Spring AI, ~45 tools, human-reviewed drafts)</li>
+                            <li>Spring Security 7, passwordless student sign-in, Moodle LTI 1.3</li>
+                            <li>PWA with Web Push (VAPID signed with JDK crypto)</li>
+                            <li>~2,400 backend, ~4,250 unit and 320+ Playwright tests (with axe)</li>
+                            <li>Auto-deployed staging with rollback; restic backups with restore drills</li>
+                        </ul>
+                    </div>
+                    <div class="project-tags">
+                        <span class="project-tag">Java 21</span>
+                        <span class="project-tag">Spring Boot 4.1</span>
+                        <span class="project-tag">Spring AI (MCP)</span>
+                        <span class="project-tag">Angular 22</span>
+                        <span class="project-tag">NgRx SignalStore</span>
+                        <span class="project-tag">MySQL / Flyway</span>
+                        <span class="project-tag">WebSocket</span>
+                        <span class="project-tag">Playwright</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://gfs.trif.rs" class="project-link" target="_blank" rel="noopener">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                            </svg>
+                            gfs.trif.rs
+                        </a>
+                        <a href="https://github.com/Novke/GFSSystem" class="project-link" target="_blank" rel="noopener">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                            </svg>
+                            Backend code
+                        </a>
+                        <a href="https://github.com/Novke/GFS-Front" class="project-link" target="_blank" rel="noopener">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                            </svg>
+                            Frontend code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Geoput 2.0 -->
+            <div class="project-card fade-in">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(201, 138, 148, 0.1), rgba(212, 162, 78, 0.05));">
+                    <div class="project-icon" style="background: rgba(201, 138, 148, 0.1);"><img src="assets/img/geoput-mono-ivory.svg" alt="Geoput logo"></div>
+                    <div class="project-header-info">
+                        <h3 class="project-title">Geoput Business Platform 2.0</h3>
+                        <p class="project-meta">Geoput d.o.o. | Finance, Contracts &amp; Project Supervision, October 2026 &ndash; Present</p>
+                    </div>
+                    <span class="project-status status-research">Client Trial</span>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        A return engagement for a surveying and engineering firm: one web platform for the firm's internal ledger by sector
+                        and contract, replacing spreadsheets and my 2021 desktop tool, with project supervision as the next business area.
+                        I own it alone: requirements with the accountant, sector directors and management, architecture, code built by agents
+                        from written specs and slice plans, and a trial environment that the accountant and a sector director already use.
+                        Production will run on-prem on the firm's own server.
+                    </p>
+                    <div class="project-features">
+                        <h4>Highlights</h4>
+                        <ul class="feature-list">
+                            <li>Modular monolith of six modules, boundaries enforced by ArchUnit</li>
+                            <li>Spring Boot 4.1 on Java 25, Flyway, Hibernate Envers history</li>
+                            <li>Contracts with annexes, framework agreements, overrun warnings</li>
+                            <li>Sector-scoped roles; own login with session-backed tokens and lockout</li>
+                            <li>Optimistic locking over <code>If-Match</code>; server-driven UI actions</li>
+                            <li>React 19, TanStack Query/Table, Radix + Tailwind design system</li>
+                            <li>Source-linked knowledge base, PlantUML domain model, 20 ADRs</li>
+                            <li>Every slice gated by Playwright and an independent AI UI tester</li>
+                        </ul>
+                    </div>
+                    <div class="project-tags">
+                        <span class="project-tag">Java 25</span>
+                        <span class="project-tag">Spring Boot 4.1</span>
+                        <span class="project-tag">PostgreSQL</span>
+                        <span class="project-tag">ArchUnit</span>
+                        <span class="project-tag">React 19</span>
+                        <span class="project-tag">TypeScript</span>
+                        <span class="project-tag">OpenTelemetry</span>
+                        <span class="project-tag">Requirements Analysis</span>
+                    </div>
+                    <div class="project-links">
+                        <span class="project-link disabled">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            Private - client platform
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Triangl -->
+            <div class="project-card fade-in">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.1), rgba(114, 47, 55, 0.1));">
+                    <div class="project-icon" style="background: rgba(212, 162, 78, 0.1);"><img src="assets/img/icon-graduation-cap-ivory.svg" alt="Graduation cap icon" style="max-width: 55%; max-height: 55%;"></div>
+                    <div class="project-header-info">
+                        <h3 class="project-title">Triangl - Online Learning Platform</h3>
+                        <p class="project-meta">Obrazovni centar Triangl, Belgrade | B2B2C, October 2026 &ndash; Present</p>
+                    </div>
+                    <span class="project-status status-research">In Progress</span>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        An education centre with about 300 pupils is replacing a third-party system (Laravel API, Vue admin panel, Expo app)
+                        step by step, starting with an online learning platform with protected video lessons. I lead the analysis,
+                        architecture, software and integration; <strong>Bo&scaron;ko Kosi&cacute;</strong> covers visual design and video
+                        production. The school is the client; its pupils, teachers and owners are the users.
+                    </p>
+                    <div class="project-features">
+                        <h4>Highlights</h4>
+                        <ul class="feature-list">
+                            <li>Domain model of 14 bounded contexts; 54 entities for phase one</li>
+                            <li>Phone and desktop mockups, gamification concept, UX conventions</li>
+                            <li>Protected video on Bunny Stream: token auth, name watermark, watch heartbeats</li>
+                            <li>Video production workflow and upload automation (ffmpeg) designed</li>
+                            <li>Spring Boot 4 modular monolith (Spring Modulith), route matrix that fails the build</li>
+                            <li>Angular 22, Testcontainers, WireMock, Playwright with axe</li>
+                            <li>Auto-deployed staging with rollback and a guided client trial</li>
+                        </ul>
+                    </div>
+                    <div class="project-tags">
+                        <span class="project-tag">Software Architecture</span>
+                        <span class="project-tag">Domain Modelling</span>
+                        <span class="project-tag">Spring Boot 4</span>
+                        <span class="project-tag">Spring Modulith</span>
+                        <span class="project-tag">PostgreSQL</span>
+                        <span class="project-tag">Angular 22</span>
+                        <span class="project-tag">Bunny Stream</span>
+                        <span class="project-tag">UI/UX</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Startup & Entrepreneurship -->
         <section>
             <h2 class="section-title">Startup & Entrepreneurship</h2>
@@ -859,11 +1202,13 @@
                 <div class="project-body">
                     <p class="project-description">
                         End-to-end ownership of a live recruiting platform used by paying clients (Spring Boot 3.5 / Java 21 backend,
-                        Angular frontend) over a database of ~150,000 candidates. It deeply integrates the Workable ATS, runs scheduled sync
-                        "agents", verifies and enriches LinkedIn data through a multi-vendor strategy with adaptive throttling, and powers
-                        semantic skill search via a Neo4j knowledge graph kept alongside MySQL. An LLM subsystem extracts canonical skills,
-                        roles and industries from every profile, running on cloud OpenAI or a self-hosted Gemma model on a rented GPU,
-                        switchable at runtime from the admin UI. I work 1:1 with the client and their clients and keep the system GDPR-compliant.
+                        Angular frontend) over a database of ~180,000 candidates. It deeply integrates the Workable ATS, verifies LinkedIn
+                        data through a multi-vendor strategy with adaptive throttling, and powers semantic skill search via a Neo4j knowledge
+                        graph kept alongside MySQL. An LLM subsystem extracts canonical skills, roles and industries from every profile, on
+                        cloud OpenAI or a self-hosted Gemma model on a rented GPU. Since mid-2026 it has grown into the recruiting team's
+                        automation layer: an explainable candidate&ndash;job matching engine, auto-shortlisting and sourcing into Workable
+                        stages, auto-apply to a partner talent platform, e-mail automations on Amazon SES and GDPR erasure. I work 1:1 with
+                        the client and their clients and keep the system GDPR-compliant.
                     </p>
                     <div class="project-features">
                         <h4>Highlights</h4>
@@ -872,9 +1217,11 @@
                             <li>Scheduled batch sync agents + HMAC-verified webhooks</li>
                             <li>LLM skill &amp; role extraction, crash-resumable, cost-tracked</li>
                             <li>Self-hosted gemma4:26b (Vast.ai RTX 5090) behind token-authed Caddy</li>
-                            <li>Model comparison (gpt-4o-mini vs Gemma) on cost, quality, latency</li>
-                            <li>Context-window fix via Loki analysis, ~2&times; throughput</li>
-                            <li>Per-client API keys &amp; OpenAPI docs</li>
+                            <li>Deterministic, explainable matching: job ads parsed once into requirement profiles</li>
+                            <li>Auto-shortlist with an idempotent ledger that never overrides a recruiter</li>
+                            <li>Nightly GPU pod rented, used and destroyed by systemd timers (fail-closed)</li>
+                            <li>Outreach on Amazon SES v2 with SNS &rarr; SQS delivery events</li>
+                            <li>GDPR Art. 17 erasure with a deletion log that holds no personal data</li>
                             <li>CI/CD test&rarr;build&rarr;deploy, Loki/Grafana observability</li>
                         </ul>
                     </div>
@@ -1035,10 +1382,10 @@
                 <div class="project-header" style="background: linear-gradient(135deg, rgba(201, 138, 148, 0.1), rgba(212, 162, 78, 0.05));">
                     <div class="project-icon" style="background: rgba(201, 138, 148, 0.1);"><img src="assets/img/geoput-mono-ivory.svg" alt="Geoput logo"></div>
                     <div class="project-header-info">
-                        <h3 class="project-title">Geoput - Transaction Management</h3>
+                        <h3 class="project-title">Geoput - Transaction Management (v1)</h3>
                         <p class="project-meta">Geoput d.o.o. | Desktop Financial Software, 2021&ndash;2022</p>
                     </div>
-                    <span class="project-status status-production">Production</span>
+                    <span class="project-status status-production">Delivered</span>
                 </div>
                 <div class="project-body">
                     <p class="project-description">
@@ -1047,7 +1394,7 @@
                         Well-structured XML bank statements are ingested and reconciled against invoices, with Excel reporting via Apache POI.
                         Role-based access fits each user: the general director sees everything, the accountant enters data, and sector
                         directors see only their own sector. I worked directly with the directors, installed it on-prem, and handled backups,
-                        updates and maintenance.
+                        updates and maintenance. In 2026 the firm asked me back to build its successor, the web platform 2.0 above.
                     </p>
                     <div class="project-tags">
                         <span class="project-tag">Java</span>
@@ -1179,97 +1526,6 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
                             </svg>
                             Visit Website
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GFS System -->
-            <div class="project-card fade-in">
-                <div class="project-header" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.1), rgba(212, 162, 78, 0.05));">
-                    <div class="project-icon" style="background: rgba(212, 162, 78, 0.1);"><img src="assets/img/gf-subotica-mono-ivory.svg" alt="Faculty of Civil Engineering Subotica logo"></div>
-                    <div class="project-header-info">
-                        <h3 class="project-title">GFS System</h3>
-                        <p class="project-meta">Teaching Assistant Management System</p>
-                    </div>
-                    <span class="project-status status-personal">Personal</span>
-                </div>
-                <div class="project-body">
-                    <p class="project-description">
-                        Full-stack system I built for my own teaching at the Faculty of Civil Engineering: student grading,
-                        attendance and lecture tracking, activities, homework and recorded-grade management.
-                    </p>
-                    <div class="project-tags">
-                        <span class="project-tag">Spring Boot</span>
-                        <span class="project-tag">Angular</span>
-                        <span class="project-tag">PostgreSQL</span>
-                        <span class="project-tag">Full Stack</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Novke/GFSSystem" class="project-link" target="_blank">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                            </svg>
-                            View Code
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GitGud -->
-            <div class="project-card fade-in">
-                <div class="project-header" style="background: linear-gradient(135deg, rgba(201, 138, 148, 0.1), rgba(212, 162, 78, 0.05));">
-                    <div class="project-icon" style="background: rgba(201, 138, 148, 0.1);"><img src="assets/img/icon-smartphone-ivory.svg" alt="Smartphone icon"></div>
-                    <div class="project-header-info">
-                        <h3 class="project-title">GitGud</h3>
-                        <p class="project-meta">Agent-First Mobile IDE (Tauri)</p>
-                    </div>
-                    <span class="project-status status-live">Live</span>
-                </div>
-                <div class="project-body">
-                    <p class="project-description">
-                        An agent-first IDE driven from a touchscreen phone. It began as a standalone Git GUI replacing the VSCode Git
-                        panel and the terminal, then grew into a full development surface: the phone becomes the place where you read
-                        repositories, write code, review pull requests, and watch what is actually running. Built with Tauri
-                        (Rust + web frontend) and shipped with complete release engineering: a GitHub Actions build matrix for Windows
-                        and Linux, automatic version patching, GitHub Releases with <code>latest.json</code> generation, SCP deploy
-                        behind Nginx, and one-line installers with SHA256 verification.
-                    </p>
-                    <div class="project-features">
-                        <h4>From the Phone</h4>
-                        <ul class="feature-list">
-                            <li>Repository access and code development</li>
-                            <li>Pull-request review</li>
-                            <li>Version control workflows</li>
-                            <li>Running Docker containers</li>
-                            <li>GitHub Actions runs</li>
-                            <li>Terminal</li>
-                            <li>File explorer</li>
-                            <li>SSH connections</li>
-                        </ul>
-                    </div>
-                    <div class="project-tags">
-                        <span class="project-tag">Tauri</span>
-                        <span class="project-tag">Rust</span>
-                        <span class="project-tag">TypeScript</span>
-                        <span class="project-tag">Tailwind</span>
-                        <span class="project-tag">Docker</span>
-                        <span class="project-tag">SSH</span>
-                        <span class="project-tag">GitHub Actions</span>
-                        <span class="project-tag">Release Automation</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Novke/GitGud" class="project-link" target="_blank">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                            </svg>
-                            View Code
-                        </a>
-                        <a href="https://gitgud.trif.rs" class="project-link" target="_blank">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
-                            </svg>
-                            Download
                         </a>
                     </div>
                 </div>
