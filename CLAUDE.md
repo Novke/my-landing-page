@@ -32,11 +32,18 @@ dist/
 - Typography: Fraunces (Google Fonts, serif) for display/headings and the italic logo; Inter for body text. Font `<link>`s are duplicated in each page's `<head>`.
 - Index hero is a split-screen: text left, full-height portrait photo right (not sticky — scrolls with the page); on mobile the photo stacks above the text.
 - Scroll-reveal animations via `IntersectionObserver`; responsive nav with a mobile hamburger toggle. These scripts are duplicated inline in each page.
-- The home page features a curated subset (skills/projects) with "See All" buttons linking to the full `skills.html` / `projects.html` pages.
+- The home page features a curated subset (skills/projects) with "See All" buttons linking to the full `/skills` / `/projects` pages (`skills.html` / `projects.html`).
 
 ## Deployment
 
 GitHub Actions (`.github/workflows/deploy.yml`) runs on push to `master`. It SSHes to the server and runs `git pull origin master` + `systemctl reload nginx` in `/srv/sites/novica/my-landing-page`. **Nginx serves the `dist/` files directly from the pulled repo — nothing is compiled on the server.** So whatever is committed in `dist/` is what goes live.
+
+**Links are relative and extension-less** (`projects`, `./`, `./#contact`, `assets/...`) — never root-relative
+(`/projects`). Relative links work both at the domain root (novica.trif.rs) and under a path prefix (the private preview
+at `http://novica-dev/portfolio/`). Extension-less links rely on the nginx vhost having
+`try_files $uri $uri.html $uri/ =404;` plus a 301 from `*.html` to the clean path (matched on `$request_uri`, so the
+internal `index.html` lookup does not loop). Without that rule every subpage returns 404, so change the production vhost
+before deploying. The preview on novica-dev has the rule built in.
 
 ## Content source
 

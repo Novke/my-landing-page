@@ -548,15 +548,15 @@
     <!-- Navigation -->
     <nav>
         <div class="nav-container">
-            <a href="index.html" class="logo"><span style="color: var(--gold);">novica.trif</span><span style="color: var(--ivory);">kovic</span></a>
+            <a href="./" class="logo"><span style="color: var(--gold);">novica.trif</span><span style="color: var(--ivory);">kovic</span></a>
             <button class="menu-toggle" id="menuToggle">&#9776;</button>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="skills.html">Skills</a></li>
-                <li><a href="projects.html" class="active">Projects</a></li>
-                <li><a href="publications.html">Research</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="./">Home</a></li>
+                <li><a href="./#about">About</a></li>
+                <li><a href="skills">Skills</a></li>
+                <li><a href="projects" class="active">Projects</a></li>
+                <li><a href="publications">Research</a></li>
+                <li><a href="./#contact">Contact</a></li>
             </ul>
         </div>
     </nav>
@@ -579,35 +579,39 @@
                     <div class="project-icon" style="background: rgba(212, 162, 78, 0.1);"><img src="assets/img/sila-lockup-mono-white.svg" alt="Sila logo"></div>
                     <div class="project-header-info">
                         <h3 class="project-title">Sila - Co-Founder &amp; CTO</h3>
-                        <p class="project-meta">AI for Luxury Retail | Face-Recognition VIP Experience</p>
+                        <p class="project-meta">AI for Luxury Retail | Real-Time Face Recognition Platform</p>
                     </div>
                     <span class="project-status status-startup">CTO</span>
                 </div>
                 <div class="project-body">
                     <p class="project-description">
                         B2B SaaS bringing a face-recognition-driven VIP experience to luxury retail. As co-founder and CTO I own the
-                        backend and the entire face-recognition pipeline. The MVP recognizes a VIP customer at the door in
-                        <strong>under 200 ms</strong> and instantly pushes their full profile to a store associate's phone,
-                        built on a consent-first, GDPR-compliant architecture that stores only mathematical embeddings, never images.
+                        backend, the microservice architecture and the entire recognition pipeline. The system recognizes a VIP customer at the door in
+                        <strong>under 200 ms</strong> and pushes their full profile to a store associate's phone, on a consent-first,
+                        GDPR-compliant architecture that stores only mathematical embeddings, never images. In 2026 I rebuilt the MVP as a
+                        four-service production platform and migrated it from a Hetzner GPU server to AWS with Terraform.
                     </p>
                     <div class="project-features">
                         <h4>Key Contributions</h4>
                         <ul class="feature-list">
-                            <li>RetinaFace + ArcFace on the InsightFace stack</li>
-                            <li>Python REST API recognition backend</li>
-                            <li>pgvector / PostgreSQL embedding search</li>
-                            <li>React Native store-associate app</li>
+                            <li>ML pipeline: RetinaFace &rarr; alignment &rarr; ArcFace 512-d embeddings</li>
+                            <li>Identity, stream (WebSocket) and RTSP ingest services</li>
+                            <li>Real-time IoU face tracking with re-search of unknown tracks</li>
+                            <li>GPU fix: embedding ~170 ms &rarr; ~11 ms per face</li>
+                            <li>Per-stage OpenTelemetry tracing (Tempo span-metrics)</li>
+                            <li>AWS via Terraform: RDS, ECR, ALB, self-healing ASG, Spot ML</li>
+                            <li>Camera calibration tooling (accuracy-first recommendations)</li>
                             <li>GDPR &amp; BIPA privacy-by-design</li>
-                            <li>Planned AWS G4dn (T4 GPU) deployment</li>
                         </ul>
                     </div>
                     <div class="project-tags">
-                        <span class="project-tag">AI / Face Recognition</span>
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">InsightFace</span>
+                        <span class="project-tag">AI / Computer Vision</span>
+                        <span class="project-tag">Python / FastAPI</span>
+                        <span class="project-tag">ONNX Runtime (CUDA)</span>
                         <span class="project-tag">pgvector</span>
+                        <span class="project-tag">OpenTelemetry</span>
+                        <span class="project-tag">AWS / Terraform</span>
                         <span class="project-tag">React Native</span>
-                        <span class="project-tag">AWS GPU</span>
                         <span class="project-tag">Leadership</span>
                     </div>
                     <div class="project-links">
@@ -624,32 +628,50 @@
                 </div>
             </div>
 
-            <!-- Photoristic -->
+            <!-- Events by Sila -->
             <div class="project-card fade-in">
-                <div class="project-header" style="background: linear-gradient(135deg, rgba(201, 138, 148, 0.1), rgba(114, 47, 55, 0.05));">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(201, 138, 148, 0.1), rgba(212, 162, 78, 0.05));">
                     <div class="project-icon" style="background: rgba(201, 138, 148, 0.1);"><img src="assets/img/sila-icon-white.svg" alt="Sila logo"></div>
                     <div class="project-header-info">
-                        <h3 class="project-title">Photoristic</h3>
-                        <p class="project-meta">Real-Time AI Event &amp; Wedding Photography</p>
+                        <h3 class="project-title">Events by Sila</h3>
+                        <p class="project-meta">AI Event-Photo SaaS | formerly Photoristic</p>
                     </div>
-                    <span class="project-status status-startup">Concept</span>
+                    <span class="project-status status-live">Live</span>
                 </div>
                 <div class="project-body">
                     <p class="project-description">
-                        Face-recognition software for weddings and large events: a guest scans a QR code, takes a selfie, and every
-                        photo they appear in is delivered to their private gallery in real time while the event is still running, with
-                        AI auto-enhancing image quality. Like Sila, it is embedding-only (stores vectors, not faces) for full GDPR
-                        compliance, the differentiator versus PhotoDay and Waldo Photos. Recognized at the Science Technology
-                        Park Belgrade innovation competition.
+                        The photography vertical of Sila, grown out of the Photoristic concept. Guests open an event link or 8-digit code,
+                        take a selfie, and see every photo and video they appear in. Photos are embedded once by a background worker,
+                        and an eager, bidirectional recognition cache (new photo &times; event members, new guest &times; whole corpus) makes viewing a
+                        pure cache read. Around the AI core sits a full SaaS product: plans and event credits, studio teams, print orders,
+                        GDPR purge workers and self-service face-data deletion.
                     </p>
+                    <div class="project-features">
+                        <h4>Highlights</h4>
+                        <ul class="feature-list">
+                            <li>Event-scoped, embed-once photo corpus</li>
+                            <li>Video support: frame sampling + cross-frame de-duplication</li>
+                            <li>Selfie quality gate &amp; verified selfie claim</li>
+                            <li>Cross-device selfie handoff via QR</li>
+                            <li>Streamed bulk download + "Save to Photos"</li>
+                            <li>Security audit remediation (rate limits, session revocation)</li>
+                        </ul>
+                    </div>
                     <div class="project-tags">
                         <span class="project-tag">AI / Face Recognition</span>
+                        <span class="project-tag">Video Face Analysis (ffmpeg)</span>
                         <span class="project-tag">Embeddings</span>
+                        <span class="project-tag">S3 Object Storage</span>
+                        <span class="project-tag">SaaS Billing</span>
                         <span class="project-tag">GDPR by Design</span>
-                        <span class="project-tag">Product Validation</span>
-                        <span class="project-tag">Real-Time</span>
                     </div>
                     <div class="project-links">
+                        <a href="https://events.bysila.ai" class="project-link" target="_blank" rel="noopener">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                            </svg>
+                            events.bysila.ai
+                        </a>
                         <span class="project-link disabled" style="color: var(--rose);">
                             &#127942; Innovation Competition (STP Belgrade) - 8th place, 2025
                         </span>
@@ -668,77 +690,80 @@
                     <div class="project-icon" style="background: rgba(212, 162, 78, 0.1);"><img src="assets/img/mk-coat-of-arms-mono-ivory.svg" alt="Ministry of Finance of North Macedonia emblem"></div>
                     <div class="project-header-info">
                         <h3 class="project-title">IFMIS - Integrated Financial Management System</h3>
-                        <p class="project-meta">Ministry of Finance | Enterprise Budget System</p>
+                        <p class="project-meta">Saga &rarr; GiveSense | Ministry of Finance of North Macedonia</p>
                     </div>
                     <span class="project-status status-nda">NDA</span>
                 </div>
                 <div class="project-body">
                     <p class="project-description">
-                        Enterprise-grade budget planning and execution system for the Ministry of Finance, built with Saga / Yotta.
-                        Worked as part of a large team following Agile methodology with sprint-based development, contributing across the
-                        full lifecycle: backend architecture, database design, automated testing, containerization, and deployment.
-                        Also delivered sibling enterprise modules on the same stack and standards (asset inventory, warehouse,
-                        and vehicle-fleet systems) and helped modernize the company's internal Java training to Java 21 + Spring Boot 4.
+                        Enterprise budget planning and execution system for the Ministry of Finance of North Macedonia, which I have worked on
+                        from the very first day, first at Saga and, since the October 2024 spin-off, at GiveSense. The domain is state money
+                        flow: appropriations, obligations and accounting periods. Inside a tightly run process (analysis &rarr; design &rarr;
+                        implementation &rarr; testing) I write backend use cases, REST endpoints, business logic and automated tests, and
+                        monitor production and fix bugs reported by active users. I also worked on Serbian government systems (Treasury and Army)
+                        and sibling modules on the same stack (asset inventory, warehouse, vehicle fleet).
                     </p>
                     <div class="project-features">
                         <h4>Key Contributions</h4>
                         <ul class="feature-list">
-                            <li>Backend service development (Java 17/21)</li>
-                            <li>Database architecture (MS SQL Server)</li>
-                            <li>Automated testing &amp; live maintenance</li>
-                            <li>Docker containerization</li>
+                            <li>Backend use cases, REST endpoints &amp; business logic</li>
+                            <li>Database work (MS SQL Server, Flyway)</li>
+                            <li>Automated integration &amp; unit tests</li>
+                            <li>Production monitoring &amp; user-reported bug fixes</li>
                             <li>CI/CD, staging &amp; observability</li>
-                            <li>Code review and mentoring</li>
+                            <li>Refactoring &amp; code-quality improvements</li>
                         </ul>
                     </div>
                     <div class="project-tags">
                         <span class="project-tag">Spring Boot</span>
-                        <span class="project-tag">Java 21</span>
+                        <span class="project-tag">Java 17/21</span>
                         <span class="project-tag">Spring Security / JWT</span>
                         <span class="project-tag">MS SQL Server</span>
                         <span class="project-tag">MapStruct</span>
                         <span class="project-tag">Flyway</span>
                         <span class="project-tag">Docker</span>
-                        <span class="project-tag">Agile</span>
+                        <span class="project-tag">Agile / Azure TFS</span>
                     </div>
                 </div>
             </div>
 
             <!-- CV Generator -->
             <div class="project-card fade-in">
-                <div class="project-header" style="background: linear-gradient(135deg, rgba(201, 138, 148, 0.1), rgba(201, 138, 148, 0.05));">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(201, 138, 148, 0.1), rgba(212, 162, 78, 0.05));">
                     <div class="project-icon" style="background: rgba(201, 138, 148, 0.1);"><img src="assets/img/cv-generator-mono-ivory.svg" alt="CV Generator icon"></div>
                     <div class="project-header-info">
                         <h3 class="project-title">CV Generator</h3>
-                        <p class="project-meta">Xenon Seven | AI-Powered Resume Generation Platform</p>
+                        <p class="project-meta">Xenon Seven | AI-Powered CV Adapter</p>
                     </div>
                     <span class="project-status status-production">Production</span>
                 </div>
                 <div class="project-body">
                     <p class="project-description">
-                        AI-powered system for automated CV generation based on candidate metadata and job requirements.
-                        Independently developed under expert supervision, currently in production and actively maintained.
-                        Used by HR professionals and recruiters for streamlined candidate presentation.
+                        AI-powered system that generates tailored CVs from candidate metadata and job requirements. It started as an internal
+                        recruiting tool for the company's HR and was later adopted by other companies. Implemented entirely by me under expert
+                        mentorship: a pdflatex Python backend and an Angular frontend, integrated with Workable, OpenAI, Google Drive and Docs,
+                        and Slack, with real-time statistics over SSE and message queues. Deployed on Google Cloud with CI/CD.
                     </p>
                     <div class="project-features">
                         <h4>Key Features</h4>
                         <ul class="feature-list">
-                            <li>AI-powered content generation</li>
-                            <li>Google Drive/Docs integration</li>
-                            <li>LaTeX PDF generation</li>
+                            <li>AI-tailored CV content (OpenAI)</li>
+                            <li>LaTeX &rarr; PDF generation</li>
+                            <li>Workable ATS integration</li>
+                            <li>Google Drive / Docs &amp; Slack integration</li>
+                            <li>Real-time statistics via SSE</li>
                             <li>Chrome extension for data capture</li>
-                            <li>Angular frontend dashboard</li>
-                            <li>Serverless architecture</li>
                         </ul>
                     </div>
                     <div class="project-tags">
-                        <span class="project-tag">FastAPI</span>
                         <span class="project-tag">Python</span>
-                        <span class="project-tag">Google Cloud</span>
-                        <span class="project-tag">Cloud Run</span>
                         <span class="project-tag">Angular</span>
                         <span class="project-tag">OpenAI</span>
-                        <span class="project-tag">LaTeX</span>
+                        <span class="project-tag">LaTeX / PDF</span>
+                        <span class="project-tag">Workable API</span>
+                        <span class="project-tag">Google Cloud</span>
+                        <span class="project-tag">SSE</span>
+                        <span class="project-tag">Chrome Extension</span>
                     </div>
                     <div class="project-links">
                         <span class="project-link disabled">
@@ -751,9 +776,79 @@
                 </div>
             </div>
 
+            <!-- Suez Canal Bank -->
+            <div class="project-card fade-in">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.1), rgba(212, 162, 78, 0.05));">
+                    <div class="project-icon" style="background: rgba(212, 162, 78, 0.1);">&#128177;</div>
+                    <div class="project-header-info">
+                        <h3 class="project-title">Negotiating FX Chatbot</h3>
+                        <p class="project-meta">Xenon Seven | Suez Canal Bank, Conversational AI</p>
+                    </div>
+                    <span class="project-status status-production">Client Work</span>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        A website chatbot for Suez Canal Bank, in English and Jordanian Arabic, offering USD &harr; Egyptian pound exchange.
+                        An OpenAI GPT-4 function-calling agent that can quote, negotiate within tier-dependent limits, lock a rate for 10
+                        minutes and initiate an exchange, or hand off to a human specialist above the automated limit. Every customer-facing
+                        rate goes through a calculation tool, so the LLM never quotes a number it computed itself. I built the backend,
+                        an MCP client and server, and the staging/production pipeline, with a strong emphasis on red-teaming the bot.
+                    </p>
+                    <div class="project-features">
+                        <h4>Highlights</h4>
+                        <ul class="feature-list">
+                            <li>Live Central Bank of Egypt rates (BeautifulSoup) with fallback</li>
+                            <li>Per-tier margins + volume-margin tables</li>
+                            <li>Structured negotiation prompt, internal margins never revealed</li>
+                            <li>Jordanian-Arabic dialect detection &amp; numeral conversion</li>
+                            <li>Cloud Build &rarr; Cloud Run backend, Firebase frontend</li>
+                            <li>Human-agent handoff above automated limits</li>
+                        </ul>
+                    </div>
+                    <div class="project-tags">
+                        <span class="project-tag">Python / Flask</span>
+                        <span class="project-tag">OpenAI Function Calling</span>
+                        <span class="project-tag">MCP</span>
+                        <span class="project-tag">PostgreSQL</span>
+                        <span class="project-tag">Cloud Run</span>
+                        <span class="project-tag">Firebase Hosting</span>
+                        <span class="project-tag">Arabic NLP</span>
+                        <span class="project-tag">Red-Teaming</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TenantMatch -->
+            <div class="project-card fade-in">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(114, 47, 55, 0.1), rgba(212, 162, 78, 0.05));">
+                    <div class="project-icon project-icon-text" style="background: rgba(114, 47, 55, 0.1);">TM</div>
+                    <div class="project-header-info">
+                        <h3 class="project-title">TenantMatch - Team Lead</h3>
+                        <p class="project-meta">Xenon Seven | Startup Client, Full-Stack + AI</p>
+                    </div>
+                    <span class="project-status status-production">Team Lead</span>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Took over an existing codebase for a startup client and extended it across frontend, backend and an AI module.
+                        Led two junior engineers: delegated tasks, reviewed pull requests and owned CI/CD and deployment. Worked 1:1 with the
+                        client to gather needs and turn them into specifications, and implemented the more complex parts myself.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">React</span>
+                        <span class="project-tag">FastAPI</span>
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">PostgreSQL</span>
+                        <span class="project-tag">CI/CD</span>
+                        <span class="project-tag">Team Leadership</span>
+                        <span class="project-tag">Business Analysis</span>
+                    </div>
+                </div>
+            </div>
+
             <!-- Candidate Management Platform -->
             <div class="project-card fade-in">
-                <div class="project-header" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.1), rgba(201, 138, 148, 0.05));">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.1), rgba(212, 162, 78, 0.05));">
                     <div class="project-icon" style="background: var(--ivory);"><img src="assets/img/gramian-logo.webp" alt="Gramian Consultancy Group logo"></div>
                     <div class="project-header-info">
                         <h3 class="project-title">Candidate Management Platform</h3>
@@ -764,18 +859,21 @@
                 <div class="project-body">
                     <p class="project-description">
                         End-to-end ownership of a live recruiting platform used by paying clients (Spring Boot 3.5 / Java 21 backend,
-                        Angular frontend). It deeply integrates the Workable ATS, runs scheduled sync "agents" that ingest all candidates
-                        and jobs in batches, verifies and enriches LinkedIn data through a multi-vendor strategy with adaptive throttling,
-                        and powers semantic skill search via a Neo4j knowledge graph kept alongside MySQL (polyglot persistence). Clients
-                        access their own data through a dedicated, API-key-secured public API.
+                        Angular frontend) over a database of ~150,000 candidates. It deeply integrates the Workable ATS, runs scheduled sync
+                        "agents", verifies and enriches LinkedIn data through a multi-vendor strategy with adaptive throttling, and powers
+                        semantic skill search via a Neo4j knowledge graph kept alongside MySQL. An LLM subsystem extracts canonical skills,
+                        roles and industries from every profile, running on cloud OpenAI or a self-hosted Gemma model on a rented GPU,
+                        switchable at runtime from the admin UI. I work 1:1 with the client and their clients and keep the system GDPR-compliant.
                     </p>
                     <div class="project-features">
                         <h4>Highlights</h4>
                         <ul class="feature-list">
                             <li>Workable integration via Spring Cloud OpenFeign</li>
-                            <li>Scheduled batch sync agents (Spring Scheduler)</li>
-                            <li>HMAC-verified async webhooks</li>
-                            <li>Neo4j skill knowledge graph + AI expansion</li>
+                            <li>Scheduled batch sync agents + HMAC-verified webhooks</li>
+                            <li>LLM skill &amp; role extraction, crash-resumable, cost-tracked</li>
+                            <li>Self-hosted gemma4:26b (Vast.ai RTX 5090) behind token-authed Caddy</li>
+                            <li>Model comparison (gpt-4o-mini vs Gemma) on cost, quality, latency</li>
+                            <li>Context-window fix via Loki analysis, ~2&times; throughput</li>
                             <li>Per-client API keys &amp; OpenAPI docs</li>
                             <li>CI/CD test&rarr;build&rarr;deploy, Loki/Grafana observability</li>
                         </ul>
@@ -786,8 +884,9 @@
                         <span class="project-tag">OpenFeign</span>
                         <span class="project-tag">Neo4j</span>
                         <span class="project-tag">MySQL</span>
+                        <span class="project-tag">Ollama / Gemma</span>
+                        <span class="project-tag">OpenAI</span>
                         <span class="project-tag">Angular</span>
-                        <span class="project-tag">Nginx</span>
                         <span class="project-tag">Observability</span>
                     </div>
                     <div class="project-links">
@@ -801,39 +900,164 @@
                 </div>
             </div>
 
+            <!-- Recruiting Pipelines -->
+            <div class="project-card fade-in">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.1), rgba(212, 162, 78, 0.05));">
+                    <div class="project-icon" style="background: rgba(212, 162, 78, 0.1);">&#8644;</div>
+                    <div class="project-header-info">
+                        <h3 class="project-title">Workable &rarr; Turing Pipelines</h3>
+                        <p class="project-meta">Gramian Consultancy | Python Automation</p>
+                    </div>
+                    <span class="project-status status-production">Automation</span>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Companion Python automations around the candidate platform. The Workable &rarr; Turing importer exports candidates
+                        from Workable's "Initial Check" stage for bulk import into Turing, combining the Workable API with Google Drive
+                        (Shared Drive) and Google Sheets: pagination, duplicate prevention, per-job billing rates, resume transfer and batch
+                        CSV splitting. Plus CV-import and LinkedIn-normalization tools with their own test suites.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Workable API</span>
+                        <span class="project-tag">Google Drive / Sheets</span>
+                        <span class="project-tag">CSV ETL</span>
+                        <span class="project-tag">pytest</span>
+                    </div>
+                </div>
+            </div>
+
             <!-- DTO Generator -->
             <div class="project-card fade-in">
                 <div class="project-header" style="background: linear-gradient(135deg, rgba(114, 47, 55, 0.1), rgba(212, 162, 78, 0.05));">
                     <div class="project-icon" style="background: rgba(114, 47, 55, 0.1);">&#9881;</div>
                     <div class="project-header-info">
                         <h3 class="project-title">DTO Generator</h3>
-                        <p class="project-meta">GiveSense | Internal CLI Tool, Java Reflection</p>
+                        <p class="project-meta">GiveSense | Developer-Productivity Tool</p>
                     </div>
                     <span class="project-status status-production">Internal Tool</span>
                 </div>
                 <div class="project-body">
                     <p class="project-description">
-                        Custom CLI tool that generates DTO classes and REST endpoints from specially formatted markdown specification files.
-                        Built entirely with Java Reflection - <strong>pure logic, no AI</strong>. The tool parses markdown documents produced
-                        during the design phase and automatically generates boilerplate code, significantly accelerating development workflow.
+                        A tool that generates Java DTO classes from the markdown design files produced when frontend and backend agree on an
+                        API. Written in <strong>pure Java, 0% AI</strong>: it parses the design documents and emits the boilerplate
+                        automatically, and it set me apart from colleagues and raised my standing in the company.
                     </p>
                     <div class="project-features">
                         <h4>Technical Highlights</h4>
                         <ul class="feature-list">
-                            <li>Custom markdown parser</li>
-                            <li>Java Reflection for code generation</li>
-                            <li>Template-based output</li>
-                            <li>Endpoint scaffolding</li>
-                            <li>Validation rule generation</li>
-                            <li>Zero external AI dependencies</li>
+                            <li>Custom markdown design-file parser</li>
+                            <li>Java code generation</li>
+                            <li>Zero AI dependencies</li>
                         </ul>
                     </div>
                     <div class="project-tags">
                         <span class="project-tag">Java</span>
                         <span class="project-tag">Reflection API</span>
-                        <span class="project-tag">CLI</span>
                         <span class="project-tag">Code Generation</span>
                         <span class="project-tag">Developer Tools</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Enablement -->
+            <div class="project-card fade-in">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.1), rgba(212, 162, 78, 0.05));">
+                    <div class="project-icon" style="background: rgba(212, 162, 78, 0.1);">&#10024;</div>
+                    <div class="project-header-info">
+                        <h3 class="project-title">AI Enablement at GiveSense</h3>
+                        <p class="project-meta">Claude Code Adoption | Training &amp; Custom Skills</p>
+                    </div>
+                    <span class="project-status status-production">Impact</span>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Pioneered the introduction of AI into the company's workflows across design, implementation and testing. I taught
+                        senior colleagues to use Claude Code (agents, skills, context management) and authored the skills the team uses to
+                        implement use cases. Average implemented use cases per developer rose from <strong>1&ndash;2 to 4&ndash;5 per day</strong>
+                        (&asymp;3&times;). I was also trusted to renovate the company's internship program, modernizing it to Spring Boot 4.0 /
+                        Spring Framework 7.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Claude Code</span>
+                        <span class="project-tag">Agentic AI</span>
+                        <span class="project-tag">Custom Skills</span>
+                        <span class="project-tag">Mentoring</span>
+                        <span class="project-tag">Spring Boot 4</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- On-Prem LLM RAG Agents -->
+            <div class="project-card fade-in">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(201, 138, 148, 0.1), rgba(212, 162, 78, 0.05));">
+                    <div class="project-icon" style="background: rgba(201, 138, 148, 0.1);">&#128218;</div>
+                    <div class="project-header-info">
+                        <h3 class="project-title">On-Prem LLM RAG Agents</h3>
+                        <p class="project-meta">Government Knowledge Assistant | Cited, Verifiable Answers</p>
+                    </div>
+                    <span class="project-status status-research">In Progress</span>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        A question-answering system for government institutions, utilities and banks that answers <strong>only</strong> from
+                        an approved knowledge base, <strong>always</strong> with verifiable citations, and abstains when evidence is insufficient.
+                        Fully on-prem with open-weight models only. Postgres + MinIO are the source of truth and Qdrant a rebuildable index;
+                        a model gateway makes Ollama &harr; vLLM and model swaps pure configuration, and citations are verified deterministically
+                        against the source before an answer is released.
+                    </p>
+                    <div class="project-features">
+                        <h4>Evaluation &amp; Findings</h4>
+                        <ul class="feature-list">
+                            <li>Golden set: 42 answerable + 11 must-refuse questions</li>
+                            <li>Hybrid dense + sparse retrieval (RRF), dense recall@5 0.93</li>
+                            <li>Model comparison: qwen3:8b vs gemma4:12b vs gemma4:e4b</li>
+                            <li>JSON-schema-constrained decoding, typed gateway errors</li>
+                            <li>Tolerant citation matcher: answer rate 0.76 &rarr; 0.88</li>
+                            <li>Roadmap: allow-listed MCP servers over business APIs</li>
+                        </ul>
+                    </div>
+                    <div class="project-tags">
+                        <span class="project-tag">RAG</span>
+                        <span class="project-tag">Qdrant</span>
+                        <span class="project-tag">bge-m3</span>
+                        <span class="project-tag">Ollama / vLLM</span>
+                        <span class="project-tag">Qwen3 / Gemma 4</span>
+                        <span class="project-tag">FastAPI</span>
+                        <span class="project-tag">PostgreSQL</span>
+                        <span class="project-tag">MinIO</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Geoput -->
+            <div class="project-card fade-in">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(201, 138, 148, 0.1), rgba(212, 162, 78, 0.05));">
+                    <div class="project-icon" style="background: rgba(201, 138, 148, 0.1);"><img src="assets/img/geoput-mono-ivory.svg" alt="Geoput logo"></div>
+                    <div class="project-header-info">
+                        <h3 class="project-title">Geoput - Transaction Management</h3>
+                        <p class="project-meta">Geoput d.o.o. | Desktop Financial Software, 2021&ndash;2022</p>
+                    </div>
+                    <span class="project-status status-production">Production</span>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Solo-developed desktop application (Java Swing + Spring Boot) for a medium-sized construction company, giving the
+                        management a complete financial picture: invoices, contracts, what has been paid out and what each client owes.
+                        Well-structured XML bank statements are ingested and reconciled against invoices, with Excel reporting via Apache POI.
+                        Role-based access fits each user: the general director sees everything, the accountant enters data, and sector
+                        directors see only their own sector. I worked directly with the directors, installed it on-prem, and handled backups,
+                        updates and maintenance.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Java</span>
+                        <span class="project-tag">Swing</span>
+                        <span class="project-tag">Spring Boot</span>
+                        <span class="project-tag">MySQL</span>
+                        <span class="project-tag">JAXB / XML</span>
+                        <span class="project-tag">Apache POI</span>
+                        <span class="project-tag">RBAC</span>
+                        <span class="project-tag">Solo Ownership</span>
                     </div>
                 </div>
             </div>
@@ -843,40 +1067,42 @@
         <section>
             <h2 class="section-title">Personal, Infrastructure & Indie</h2>
 
-            <!-- English Learning Chatbot -->
+            <!-- Bright English -->
             <div class="project-card fade-in">
-                <div class="project-header" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.1), rgba(201, 138, 148, 0.05));">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.1), rgba(212, 162, 78, 0.05));">
                     <div class="project-icon project-icon-wide" style="background: rgba(212, 162, 78, 0.1);"><img src="assets/img/bright-english-mono-ivory.svg" alt="Bright English logo"></div>
                     <div class="project-header-info">
-                        <h3 class="project-title">Bright English - Quiz Engine</h3>
-                        <p class="project-meta">Conversational AI Chatbot for an EdTech SaaS</p>
+                        <h3 class="project-title">Bright English - Voice AI &amp; Quiz Engine</h3>
+                        <p class="project-meta">Conversational Voice AI for an EdTech SaaS</p>
                     </div>
                     <span class="project-status status-personal">Client Work</span>
                 </div>
                 <div class="project-body">
                     <p class="project-description">
-                        Built and maintained a conversational AI chatbot for Bright English, an established Duolingo-style platform for
-                        learning English, adapting and extending it to the client's needs. A FastAPI backend exposes both REST and
-                        WebSocket endpoints for text and audio streaming, with text-to-speech that supports barge-in (the user can
-                        interrupt) and latency reporting, JWT auth, and a layered architecture that explicitly follows SOLID.
+                        A conversational voice AI chatbot for Bright English, an established SaaS platform for learning English, adapting and
+                        extending the product to the client's needs. The real-time voice assistant runs on the OpenAI Realtime API: a Python
+                        backend with REST + WebSocket streaming for text and audio, TTS with barge-in and latency reporting, JWT auth and a
+                        layered SOLID architecture, integrated into the client's existing WordPress platform. A companion AI English coach
+                        (BEQE) detects language issues in learner utterances and generates personalized quizzes from them.
                     </p>
                     <div class="project-features">
                         <h4>Key Features</h4>
                         <ul class="feature-list">
-                            <li>FastAPI REST + WebSocket endpoints</li>
-                            <li>Real-time text &amp; audio streaming</li>
+                            <li>Real-time voice over OpenAI Realtime API</li>
+                            <li>REST + WebSocket text &amp; audio streaming</li>
                             <li>TTS with barge-in &amp; latency reporting</li>
-                            <li>JWT authentication</li>
-                            <li>SOLID layered architecture</li>
-                            <li>pytest test suite, dockerized</li>
+                            <li>Voice vendor evaluation: Cartesia, ElevenLabs, Groq Whisper, Vapi</li>
+                            <li>LLM error detection &rarr; adaptive quiz generation</li>
+                            <li>pytest suite with coverage, dockerized</li>
                         </ul>
                     </div>
                     <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">OpenAI Realtime API</span>
                         <span class="project-tag">FastAPI</span>
                         <span class="project-tag">WebSockets</span>
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">OpenAI</span>
-                        <span class="project-tag">Real-Time Audio</span>
+                        <span class="project-tag">PostgreSQL (asyncpg)</span>
+                        <span class="project-tag">WordPress</span>
                         <span class="project-tag">EdTech</span>
                     </div>
                 </div>
@@ -888,34 +1114,38 @@
                     <div class="project-icon" style="background: rgba(114, 47, 55, 0.1);"><img src="assets/img/trif-rs-mono-ivory.svg" alt="trif.rs logo"></div>
                     <div class="project-header-info">
                         <h3 class="project-title">trif.rs</h3>
-                        <p class="project-meta">Personal Infrastructure | Self-Managed VM</p>
+                        <p class="project-meta">Personal Infrastructure | AI-Operated Servers</p>
                     </div>
                     <span class="project-status status-production">Live</span>
                 </div>
                 <div class="project-body">
                     <p class="project-description">
-                        Personal virtual machine with rented domain hosting deployed applications and websites.
-                        Self-managed infrastructure with SSH terminal access and custom CI/CD pipelines for personal projects.
-                        If you see this portfolio - the VM is working!
+                        A self-managed Hetzner VPS with a rented domain hosting many applications and websites across subdomains, with
+                        Nginx, custom CI/CD pipelines, SSL automation and a centralized Grafana/Loki observability stack that other projects
+                        ship their logs to. A persistent Claude Code ops agent runs on the server, and production logs and metrics are read
+                        through a read-only Grafana MCP server. Development lives on a separate AWS Spot dev box reachable only over
+                        Tailscale, so the VPS stays production-only. If you see this portfolio, it is working!
                     </p>
                     <div class="project-features">
                         <h4>Infrastructure</h4>
                         <ul class="feature-list">
-                            <li>Hetzner Cloud VM</li>
-                            <li>Custom CI/CD pipelines</li>
-                            <li>Nginx reverse proxy</li>
-                            <li>SSL/TLS certificates</li>
-                            <li>Multiple subdomain hosting</li>
-                            <li>Automated deployments</li>
+                            <li>Hetzner VPS, production-only</li>
+                            <li>AWS Spot dev box over Tailscale</li>
+                            <li>Nginx reverse proxy &amp; Certbot SSL</li>
+                            <li>Centralized Grafana / Loki / Prometheus</li>
+                            <li>Persistent Claude Code ops agent</li>
+                            <li>MCP servers: Grafana, GitHub, Context7</li>
                         </ul>
                     </div>
                     <div class="project-tags">
                         <span class="project-tag">Linux</span>
                         <span class="project-tag">Nginx</span>
-                        <span class="project-tag">SSH</span>
                         <span class="project-tag">CI/CD</span>
                         <span class="project-tag">Hetzner</span>
-                        <span class="project-tag">DevOps</span>
+                        <span class="project-tag">AWS</span>
+                        <span class="project-tag">Tailscale</span>
+                        <span class="project-tag">Grafana / Loki</span>
+                        <span class="project-tag">Claude Code + MCP</span>
                     </div>
                 </div>
             </div>
@@ -966,13 +1196,13 @@
                 </div>
                 <div class="project-body">
                     <p class="project-description">
-                        Full Stack system developed to support teaching and student performance tracking,
-                        assisting with grading and academic records management at the Faculty of Civil Engineering.
+                        Full-stack system I built for my own teaching at the Faculty of Civil Engineering: student grading,
+                        attendance and lecture tracking, activities, homework and recorded-grade management.
                     </p>
                     <div class="project-tags">
                         <span class="project-tag">Spring Boot</span>
                         <span class="project-tag">Angular</span>
-                        <span class="project-tag">MySQL</span>
+                        <span class="project-tag">PostgreSQL</span>
                         <span class="project-tag">Full Stack</span>
                     </div>
                     <div class="project-links">
@@ -1100,34 +1330,82 @@
                 </div>
             </div>
 
-            <!-- GeoManager / GeoReader -->
+
+            <!-- Spoiler Shield -->
             <div class="project-card fade-in">
                 <div class="project-header" style="background: linear-gradient(135deg, rgba(201, 138, 148, 0.1), rgba(212, 162, 78, 0.05));">
-                    <div class="project-icon" style="background: rgba(201, 138, 148, 0.1);"><img src="assets/img/geoput-mono-ivory.svg" alt="Geoput logo"></div>
+                    <div class="project-icon" style="background: rgba(201, 138, 148, 0.1);">&#128737;</div>
                     <div class="project-header-info">
-                        <h3 class="project-title">GeoManager &amp; GeoReader</h3>
-                        <p class="project-meta">Geoput d.o.o. | Financial / Transaction Software</p>
+                        <h3 class="project-title">Spoiler Shield</h3>
+                        <p class="project-meta">On-Device Semantic Spoiler Filter (Android)</p>
                     </div>
-                    <span class="project-status status-production">Production</span>
+                    <span class="project-status status-personal">Personal</span>
                 </div>
                 <div class="project-body">
                     <p class="project-description">
-                        Solo-developed financial software for a construction company. GeoManager (Spring Boot + Angular) manages financial
-                        transactions, reads XML files, and exports reports to Excel via Apache POI, with 1000+ commits to beta/production.
-                        Its companion GeoReader reads bank statements, handles contracts and a cashbook, generates browser-based reports for
-                        non-technical staff, and ships as a runnable JAR with a local server and an in-app bug-reporting flow.
+                        An Android app that hides sports-result spoilers for your favourite teams. Notifications and content are checked with
+                        a keyword matcher plus on-device semantic similarity: all-MiniLM-L6-v2 sentence embeddings in ONNX with a BERT
+                        tokenizer, running entirely on the phone with no server, and a similarity threshold tuned against false positives.
                     </p>
                     <div class="project-tags">
-                        <span class="project-tag">Spring Boot</span>
-                        <span class="project-tag">Angular</span>
-                        <span class="project-tag">MySQL</span>
-                        <span class="project-tag">JAXB / XML</span>
-                        <span class="project-tag">Apache POI</span>
-                        <span class="project-tag">Solo Ownership</span>
+                        <span class="project-tag">Android</span>
+                        <span class="project-tag">Kotlin</span>
+                        <span class="project-tag">ONNX</span>
+                        <span class="project-tag">Sentence Embeddings</span>
+                        <span class="project-tag">On-Device ML</span>
                     </div>
                 </div>
             </div>
 
+            <!-- RandomVideoTrimmer -->
+            <div class="project-card fade-in">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.1), rgba(212, 162, 78, 0.05));">
+                    <div class="project-icon" style="background: rgba(212, 162, 78, 0.1);">&#127916;</div>
+                    <div class="project-header-info">
+                        <h3 class="project-title">RandomVideoTrimmer</h3>
+                        <p class="project-meta">Android Video Tool (Kotlin / Compose)</p>
+                    </div>
+                    <span class="project-status status-personal">Personal</span>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        An Android app that trims and assembles random clips from videos. It uses the Storage Access Framework (no broad
+                        storage permissions) and a lossless stream-copy pipeline (MediaExtractor &rarr; MediaMuxer, keyframe-aligned, no
+                        re-encode), with classic and random-clip modes.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Android</span>
+                        <span class="project-tag">Kotlin</span>
+                        <span class="project-tag">Jetpack Compose</span>
+                        <span class="project-tag">MediaExtractor / MediaMuxer</span>
+                        <span class="project-tag">SAF</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Early Android Apps -->
+            <div class="project-card fade-in">
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(114, 47, 55, 0.1), rgba(212, 162, 78, 0.05));">
+                    <div class="project-icon" style="background: rgba(114, 47, 55, 0.1);">&#128241;</div>
+                    <div class="project-header-info">
+                        <h3 class="project-title">Indie Android Apps</h3>
+                        <p class="project-meta">Google Play | 2020&ndash;2023</p>
+                    </div>
+                    <span class="project-status status-personal">Published</span>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Several individual Java/Android apps built for day-to-day use, some published on the Google Play Store and some
+                        generating real revenue, part of 4000+ GitHub contributions (mostly private repositories).
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Java</span>
+                        <span class="project-tag">Android</span>
+                        <span class="project-tag">Google Play</span>
+                        <span class="project-tag">Indie Products</span>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Research / Academic -->
@@ -1260,13 +1538,13 @@
                     <div class="project-icon" style="background: rgba(212, 162, 78, 0.1);"><img src="assets/img/geosoft-mono-ivory.svg" alt="Geosoft logo"></div>
                     <div class="project-header-info">
                         <h3 class="project-title">Geosoft - Geodetic Adjustment</h3>
-                        <p class="project-meta">Patented Software | 1D/2D Least-Squares</p>
+                        <p class="project-meta">Patent Application Filed | 1D/2D Least-Squares</p>
                     </div>
-                    <span class="project-status status-production">Patented</span>
+                    <span class="project-status status-production">Patent Pending</span>
                 </div>
                 <div class="project-body">
                     <p class="project-description">
-                        Patented software for Geosoft d.o.o., developed with professors from the Faculty of Civil Engineering in Subotica,
+                        Software for Geosoft d.o.o. (patent application filed), developed with professors from the Faculty of Civil Engineering in Subotica,
                         that performs 1D and 2D least-squares adjustment of survey measurements, replacing legacy Excel + VBA
                         templates. I reverse-engineered the original VBA algorithm, wrote a full specification, then implemented a Python
                         (NumPy) core behind FastAPI, proving correctness with golden-file tests against real solved projects
@@ -1311,26 +1589,27 @@
                 </div>
             </div>
 
-            <!-- SAGA Internship -->
+            <!-- CashBee -->
             <div class="project-card fade-in">
-                <div class="project-header" style="background: linear-gradient(135deg, rgba(201, 138, 148, 0.1), rgba(212, 162, 78, 0.05));">
-                    <div class="project-icon project-icon-wide" style="background: rgba(201, 138, 148, 0.1);"><img src="assets/img/saga-mono-ivory.svg" alt="SAGA logo"></div>
+                <div class="project-header" style="background: linear-gradient(135deg, rgba(114, 47, 55, 0.1), rgba(212, 162, 78, 0.05));">
+                    <div class="project-icon" style="background: rgba(114, 47, 55, 0.1);">&#128029;</div>
                     <div class="project-header-info">
-                        <h3 class="project-title">SAGA Spring Boot Internship</h3>
-                        <p class="project-meta">Professional Training Program</p>
+                        <h3 class="project-title">CashBee</h3>
+                        <p class="project-meta">Fintech App Concept for Teenagers</p>
                     </div>
-                    <span class="project-status status-research">Training</span>
+                    <span class="project-status status-startup">Concept</span>
                 </div>
                 <div class="project-body">
                     <p class="project-description">
-                        Completed intensive Spring Boot internship program at SAGA, focusing on backend development
-                        fundamentals, enterprise patterns, and professional software development practices.
+                        A budgeting and financial-goals app for teenagers, taken from idea to a full business model: freemium with a
+                        premium tier, in-app advertising, anonymized goal-targeting data and B2B partnerships. MVP development modeled at
+                        &euro;25,500 with ~&euro;2,668/month running costs, against a TAM of ~380,000 teen smartphone users in Serbia.
                     </p>
                     <div class="project-tags">
-                        <span class="project-tag">Spring Boot</span>
-                        <span class="project-tag">Java</span>
-                        <span class="project-tag">Backend</span>
-                        <span class="project-tag">Training</span>
+                        <span class="project-tag">Fintech</span>
+                        <span class="project-tag">Business Modeling</span>
+                        <span class="project-tag">Market Sizing</span>
+                        <span class="project-tag">Pitching</span>
                     </div>
                 </div>
             </div>

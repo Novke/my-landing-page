@@ -1119,9 +1119,9 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="skills.html">Skills</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="publications.html">Research</a></li>
+                <li><a href="skills">Skills</a></li>
+                <li><a href="projects">Projects</a></li>
+                <li><a href="publications">Research</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
@@ -1316,8 +1316,8 @@
                 <ul class="skill-list">
                     <li class="skill-item">Multi-Cloud (AWS, Azure, GCP, Hetzner)</li>
                     <li class="skill-item">IaaS / Containers / Serverless</li>
-                    <li class="skill-item">Docker & CI/CD</li>
-                    <li class="skill-item">Observability (Grafana, Prometheus, Loki)</li>
+                    <li class="skill-item">Docker, CI/CD & Terraform</li>
+                    <li class="skill-item">Observability (Grafana, Prometheus, Loki, OpenTelemetry)</li>
                     <li class="skill-item">Self-Managed VM</li>
                 </ul>
             </div>
@@ -1333,6 +1333,7 @@
                     <li class="skill-item">PhD Research (AI in Software Architecture)</li>
                     <li class="skill-item">Face Recognition (RetinaFace, ArcFace)</li>
                     <li class="skill-item">LLM Integration & Prompt Engineering</li>
+                    <li class="skill-item">RAG & Self-Hosted LLMs (Ollama, vLLM)</li>
                     <li class="skill-item">MCP & Agentic Pipelines</li>
                     <li class="skill-item">Claude, OpenAI & Gemini</li>
                 </ul>
@@ -1388,7 +1389,7 @@
         </div>
 
         <div style="text-align: center; margin-top: 3rem;">
-            <a href="skills.html" class="btn btn-secondary">See All Skills</a>
+            <a href="skills" class="btn btn-secondary">See All Skills</a>
         </div>
     </section>
 
@@ -1434,19 +1435,18 @@
                 <div class="project-content">
                     <h3 class="project-title">CV Generator</h3>
                     <p class="project-description">
-                        AI-powered system for automated CV generation based on candidate metadata and job requirements.
-                        Independently developed under expert supervision, currently in production and actively maintained.
-                        Used by HR and recruiters. Full-stack solution with Angular frontend, Chrome extension,
-                        FastAPI backend deployed on Google Cloud Serverless, integrated with Google Drive and Docs.
+                        AI-powered system that generates tailored CVs from candidate metadata and job requirements. Built entirely by me
+                        under expert mentorship as an internal HR recruiting tool, later adopted by other companies. A pdflatex Python
+                        backend and Angular frontend integrated with Workable, OpenAI, Google Drive/Docs and Slack, with real-time SSE
+                        statistics, deployed on Google Cloud with CI/CD.
                     </p>
                     <div class="project-tags">
                         <span class="project-tag">AI</span>
-                        <span class="project-tag">Startup</span>
-                        <span class="project-tag">Google API</span>
-                        <span class="project-tag">Latex PDF</span>
-                        <span class="project-tag">FastAPI</span>
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Angular</span>
+                        <span class="project-tag">LaTeX PDF</span>
+                        <span class="project-tag">Workable API</span>
                         <span class="project-tag">Google Cloud</span>
-                        <span class="project-tag">Serverless</span>
                     </div>
                     <div class="project-links">
                         <span class="project-link nda-link">
@@ -1461,45 +1461,23 @@
 
             <div class="project-card reveal">
                 <div class="project-image" style="background: linear-gradient(135deg, rgba(114, 47, 55, 0.5), rgba(212, 162, 78, 0.12));">
-                    <div class="project-logo-row">
-                        <img class="logo-spring" src="assets/img/spring-mono-ivory.svg" alt="Spring logo">
-                        <img class="logo-micronaut" src="assets/img/micronaut-mono-ivory.svg" alt="Micronaut logo">
-                        <img class="logo-quarkus" src="assets/img/quarkus-mono-ivory.svg" alt="Quarkus logo">
-                    </div>
+                    <img class="project-logo" src="assets/img/icon-bot-ivory.svg" alt="AI agent icon" style="max-width: 32%; max-height: 32%;">
                 </div>
                 <div class="project-content">
-                    <h3 class="project-title">Microservice Framework Comparative Analysis</h3>
+                    <h3 class="project-title">Role-Based Multi-Agent LLMs for Requirements Analysis</h3>
                     <p class="project-description">
-                        Master's thesis research implementing microservice architectures in Spring Boot, Micronaut, and Quarkus.
-                        Comprehensive comparison across performance metrics, documentation quality, and community support.
-                        Published scientific paper demonstrating microservice application in geodesy domain.
+                        Research paper with FON (University of Belgrade) professors applying role-based, vertical AI agents to software
+                        requirements analysis. A multi-agent, SLM-based approach built for on-premise deployment with sensitive
+                        requirements, covering parameter-efficient fine-tuning (LoRA / QLoRA), test-driven prompting and LLM-as-a-judge evaluation.
                     </p>
                     <div class="project-tags">
                         <span class="project-tag">Research</span>
-                        <span class="project-tag">Spring Boot</span>
-                        <span class="project-tag">Micronaut</span>
-                        <span class="project-tag">Quarkus</span>
+                        <span class="project-tag">Multi-Agent LLM</span>
+                        <span class="project-tag">SLM / PEFT</span>
+                        <span class="project-tag">LLM-as-a-Judge</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://github.com/Novke/SpringMicroservices" class="project-link code-link" target="_blank">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                            </svg>
-                            Spring
-                        </a>
-                        <a href="https://github.com/Novke/MicronautMicroservices" class="project-link code-link" target="_blank">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                            </svg>
-                            Micronaut
-                        </a>
-                        <a href="https://github.com/Novke/QuarkusMicroservices" class="project-link code-link" target="_blank">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                            </svg>
-                            Quarkus
-                        </a>
-                        <a href="https://www.researchgate.net/publication/390076093_On_the_Applicability_of_Microservice_Architecture_in_Geodetic_Company" class="project-link website-link" target="_blank">
+                        <a href="https://www.researchgate.net/publication/403063223_Towards_Role-Based_Multi-Agent_LLM_Systems_for_Software_Requirements_Analysis" class="project-link website-link" target="_blank" rel="noopener">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
                             </svg>
@@ -1516,9 +1494,9 @@
                 <div class="project-content">
                     <h3 class="project-title">IFMIS</h3>
                     <p class="project-description">
-                        Enterprise budget planning and execution system for the Ministry of Finance, built with Saga / Yotta.
-                        Team collaboration on a large-scale project following Agile sprints and company standards, covering the full
-                        lifecycle: backend design, database architecture, automated testing, containerization, and deployment.
+                        Enterprise budget planning and execution system for the Ministry of Finance of North Macedonia, which I have
+                        worked on since day one, at Saga and, after the 2024 spin-off, at GiveSense. Backend use cases, business logic,
+                        automated tests and production support inside a large Agile team, alongside Serbian Treasury and Army systems.
                     </p>
                     <div class="project-tags">
                         <span class="project-tag">Enterprise</span>
@@ -1604,7 +1582,7 @@
         </div>
 
         <div style="text-align: center; margin-top: 3rem;">
-            <a href="projects.html" class="btn btn-secondary">See All Projects</a>
+            <a href="projects" class="btn btn-secondary">See All Projects</a>
         </div>
     </section>
 
