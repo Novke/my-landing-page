@@ -24,6 +24,7 @@ dist/
         ├── professional.jpg           # original professional portrait (source of the site palette)
         ├── wide-professional.jpg      # Photoshop-extended near-square variant with dark space on the left
         ├── wide-professional-web.jpg  # 1400px optimized copy used in the index hero (regenerate from wide-professional.jpg if replaced)
+        ├── gitgud/                    # GitGud screenshots (browser build with demo data, see below)
         ├── pfp.png, pfpmini.png   # older profile photos (currently unused, kept for future use)
         └── education/             # degree badges (currently unused, kept for future use)
 ```
@@ -32,15 +33,34 @@ dist/
 - Typography: Fraunces (Google Fonts, serif) for display/headings and the italic logo; Inter for body text. Font `<link>`s are duplicated in each page's `<head>`.
 - Index hero is a split-screen: text left, full-height portrait photo right (not sticky — scrolls with the page); on mobile the photo stacks above the text.
 - Scroll-reveal animations via `IntersectionObserver`; responsive nav with a mobile hamburger toggle. These scripts are duplicated inline in each page.
-- The home page features a curated subset (skills/projects) with "See All" buttons linking to the full `skills.html` / `projects.html` pages.
+- The home page features a curated subset (skills/projects) with "See All" buttons linking to the full `/skills` / `/projects` pages (`skills.html` / `projects.html`).
 
 ## Deployment
 
 GitHub Actions (`.github/workflows/deploy.yml`) runs on push to `master`. It SSHes to the server and runs `git pull origin master` + `systemctl reload nginx` in `/srv/sites/novica/my-landing-page`. **Nginx serves the `dist/` files directly from the pulled repo — nothing is compiled on the server.** So whatever is committed in `dist/` is what goes live.
 
+**Links are relative and extension-less** (`projects`, `./`, `./#contact`, `assets/...`) — never root-relative
+(`/projects`). Relative links work both at the domain root (novica.trif.rs) and under a path prefix (the private preview
+at `http://novica-dev/portfolio/`). Extension-less links rely on the nginx vhost having
+`try_files $uri $uri.html $uri/ =404;` plus a 301 from `*.html` to the clean path (matched on `$request_uri`, so the
+internal `index.html` lookup does not loop). The production vhost on trif.rs has had this rule since 2026-12-05
+(`/projects` → projects page, `/projects.html` → 301, unknown path → 404); the preview on novica-dev has it built in.
+
+**Analytics:** every page loads Umami (`analytics.trif.rs`, website "Portfolio") from a `<script defer … data-domains="novica.trif.rs">`
+in its `<head>`; `data-domains` keeps preview visits out of the stats. Add the same tag to any new page. The vhost sends no CSP.
+
+**GitGud screenshots** (`assets/img/gitgud/`) come from GitGud's browser build (`npm run dev`, Tauri calls mocked) run from a
+scratch export of the repo with extra demo data (a server, projects, agents) added to `src/shared/lib/tauri-bridge.ts`'s
+`browserMocks`, shot with Playwright (desktop 1440×900 at 1.5×, phone 390×844 at 2×, JPEG q82). The repo is private and its
+release host is password-protected, so the site never links to either.
+
 ## Content source
 
-`Novica_Trifkovic_Master_Profile.md` (one directory up, outside this repo) is the authoritative dossier of all professional/project facts used to populate the site.
+`Novica_Trifkovic_Master_Profile.md` is the authoritative dossier of all professional/project facts used to populate the site.
+It lives only in the private repo `Novke/profil`: `profil get` fetches it to `/tmp/profil-<user>/` (read it there; change it only
+through `profil put` or the `/add-experience` skill). Figures on the site (lines of code, PRs, usage) are dated in the profile;
+re-measure before quoting newer ones. Client names (Geoput, Triangl, Boško Kosić) are cleared for public use (Novica, 2026-12-05);
+the site targets employers first.
 
 ## Code Style
 

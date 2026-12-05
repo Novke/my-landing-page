@@ -671,6 +671,19 @@
             transition: transform 0.5s ease;
         }
 
+        .project-image.has-shot {
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        .project-shot {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: left top;
+            display: block;
+        }
+
         .project-logo {
             max-width: 55%;
             max-height: 55%;
@@ -1109,6 +1122,7 @@
             vertical-align: middle;
         }
     </style>
+    <script defer src="https://analytics.trif.rs/script.js" data-website-id="9fbc33d1-c56d-4f40-b0f8-1f7c87a1941d" data-domains="novica.trif.rs"></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -1119,9 +1133,9 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="skills.html">Skills</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="publications.html">Research</a></li>
+                <li><a href="skills">Skills</a></li>
+                <li><a href="projects">Projects</a></li>
+                <li><a href="publications">Research</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
@@ -1135,9 +1149,9 @@
         </div>
         <div class="hero-text-col">
             <div class="hero-text">
-                <p class="hero-subtitle">Backend · AI · DevOps</p>
+                <p class="hero-subtitle">Backend · AI · Agentic Engineering</p>
                 <h1 class="hero-title">Novica Trifković</h1>
-                <p class="hero-description">Software Engineer | Microservices Architecture | Cloud Technologies | Artificial Intelligence</p>
+                <p class="hero-description">Software Engineer | Spring Boot &amp; Python | Building with Supervised AI Agents | Cloud &amp; DevOps</p>
                 <div class="hero-buttons">
                     <a href="#contact" class="btn btn-primary">Get In Touch</a>
                     <a href="#projects" class="btn btn-secondary">View Work</a>
@@ -1186,6 +1200,12 @@
                     I deliver solutions ranging from quick MVP scripts to complex, well-planned enterprise systems, and take products
                     end-to-end from idea to production.
                 </p>
+                <p style="color: var(--gray-300); margin-bottom: 1.5rem; line-height: 1.8;">
+                    Since 2026 I build production systems with many Claude Code agents working in parallel from written specs: I own the
+                    requirements, architecture and review, independent AI testers check every change, and nothing merges without me.
+                    I built <a href="projects" style="color: var(--gold);">GitGud</a>, the environment I supervise them in, and the
+                    platforms I shipped this way run at a university faculty and with clients.
+                </p>
                 <div class="tech-list">
                     <span class="tech-badge">Spring Boot</span>
                     <span class="tech-badge">Python</span>
@@ -1194,6 +1214,7 @@
                     <span class="tech-badge">PostgreSQL</span>
                     <span class="tech-badge">Cloud</span>
                     <span class="tech-badge">Microservices</span>
+                    <span class="tech-badge">Claude Code</span>
                 </div>
             </div>
 
@@ -1231,8 +1252,8 @@
                 <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                 </svg>
-                <h3 class="feature-title">AI & Automation</h3>
-                <p class="feature-description">Building scripts or AI-powered software that will help you automate daily tasks at work and save time</p>
+                <h3 class="feature-title">Agentic Engineering</h3>
+                <p class="feature-description">Shipping production software with supervised AI agents: specs first, independent AI testers, human review before every merge</p>
             </div>
             <div class="feature-card">
                 <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1266,9 +1287,9 @@
                     <h3 class="skill-title">Backend Development</h3>
                 </div>
                 <ul class="skill-list">
-                    <li class="skill-item">Spring Boot</li>
-                    <li class="skill-item">Spring Framework</li>
-                    <li class="skill-item">Java</li>
+                    <li class="skill-item">Spring Boot 4 & Spring Framework 7</li>
+                    <li class="skill-item">Spring Security, Spring AI, Modulith</li>
+                    <li class="skill-item">Java 21 / 25</li>
                     <li class="skill-item">REST API</li>
                     <li class="skill-item">Python</li>
                 </ul>
@@ -1316,8 +1337,8 @@
                 <ul class="skill-list">
                     <li class="skill-item">Multi-Cloud (AWS, Azure, GCP, Hetzner)</li>
                     <li class="skill-item">IaaS / Containers / Serverless</li>
-                    <li class="skill-item">Docker & CI/CD</li>
-                    <li class="skill-item">Observability (Grafana, Prometheus, Loki)</li>
+                    <li class="skill-item">Docker, CI/CD & Terraform</li>
+                    <li class="skill-item">Observability (Grafana, Prometheus, Loki, OpenTelemetry)</li>
                     <li class="skill-item">Self-Managed VM</li>
                 </ul>
             </div>
@@ -1333,7 +1354,9 @@
                     <li class="skill-item">PhD Research (AI in Software Architecture)</li>
                     <li class="skill-item">Face Recognition (RetinaFace, ArcFace)</li>
                     <li class="skill-item">LLM Integration & Prompt Engineering</li>
-                    <li class="skill-item">MCP & Agentic Pipelines</li>
+                    <li class="skill-item">RAG & Self-Hosted LLMs (Ollama, vLLM)</li>
+                    <li class="skill-item">MCP Servers & Agentic Pipelines</li>
+                    <li class="skill-item">Multi-Agent Development (Claude Code)</li>
                     <li class="skill-item">Claude, OpenAI & Gemini</li>
                 </ul>
             </div>
@@ -1346,11 +1369,11 @@
                     <h3 class="skill-title">Frontend</h3>
                 </div>
                 <ul class="skill-list">
-                    <li class="skill-item">Angular</li>
-                    <li class="skill-item">TypeScript</li>
-                    <li class="skill-item">JavaScript</li>
+                    <li class="skill-item">Angular (Signals, NgRx SignalStore)</li>
+                    <li class="skill-item">React & TypeScript</li>
+                    <li class="skill-item">Tauri (Rust + Web) Desktop & Android</li>
+                    <li class="skill-item">Playwright E2E & Accessibility</li>
                     <li class="skill-item">HTML/CSS</li>
-                    <li class="skill-item">Bootstrap</li>
                 </ul>
             </div>
 
@@ -1388,7 +1411,7 @@
         </div>
 
         <div style="text-align: center; margin-top: 3rem;">
-            <a href="skills.html" class="btn btn-secondary">See All Skills</a>
+            <a href="skills" class="btn btn-secondary">See All Skills</a>
         </div>
     </section>
 
@@ -1398,6 +1421,35 @@
         <p class="section-subtitle">A selection of my work and research</p>
 
         <div class="projects-grid">
+            <div class="project-card reveal">
+                <a class="project-image has-shot" href="projects" aria-label="GitGud details">
+                    <img class="project-shot" src="assets/img/gitgud/gitgud-plan-card.jpg" width="1300" height="678" alt="GitGud desktop: a project plan with agent-owned items on a timeline" loading="lazy">
+                </a>
+                <div class="project-content">
+                    <h3 class="project-title">GitGud - Agentic Development Environment</h3>
+                    <p class="project-description">
+                        My own environment for supervising many Claude Code agents at once, from a desktop or an Android phone: launch,
+                        watch, review and merge their work, with a project plan that shows what waits for me. Rust + TypeScript (Tauri 2),
+                        ~240k lines, 223 merged pull requests in seven months; my daily tool for building GFS, Geoput 2.0 and Triangl.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Tauri 2 / Rust</span>
+                        <span class="project-tag">TypeScript / React</span>
+                        <span class="project-tag">Android</span>
+                        <span class="project-tag">Claude Code</span>
+                        <span class="project-tag">Multi-Agent</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="projects" class="project-link website-link">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                            </svg>
+                            Details &amp; screenshots
+                        </a>
+                    </div>
+                </div>
+            </div>
+
             <div class="project-card reveal">
                 <div class="project-image" style="background: linear-gradient(135deg, rgba(114, 47, 55, 0.45), rgba(212, 162, 78, 0.18));">
                     <img class="project-logo" src="assets/img/sila-lockup-mono-white.svg" alt="Sila logo">
@@ -1429,146 +1481,93 @@
 
             <div class="project-card reveal">
                 <div class="project-image" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.22), rgba(114, 47, 55, 0.35));">
-                    <img class="project-logo" src="assets/img/cv-generator-mono-ivory.svg" alt="CV Generator icon">
+                    <img class="project-logo" src="assets/img/gf-subotica-mono-ivory.svg" alt="Faculty of Civil Engineering Subotica logo">
                 </div>
                 <div class="project-content">
-                    <h3 class="project-title">CV Generator</h3>
+                    <h3 class="project-title">GFS - Teaching Platform</h3>
                     <p class="project-description">
-                        AI-powered system for automated CV generation based on candidate metadata and job requirements.
-                        Independently developed under expert supervision, currently in production and actively maintained.
-                        Used by HR and recruiters. Full-stack solution with Angular frontend, Chrome extension,
-                        FastAPI backend deployed on Google Cloud Serverless, integrated with Google Drive and Docs.
+                        Teaching platform the Faculty of Civil Engineering Subotica uses in its courses: live lectures with questions on
+                        students' phones, a LaTeX task bank Claude fills over MCP under my review, Moodle sign-in (LTI 1.3) and a student PWA.
+                        106 participants and 600+ answers in live sessions so far. Public code.
                     </p>
                     <div class="project-tags">
-                        <span class="project-tag">AI</span>
-                        <span class="project-tag">Startup</span>
-                        <span class="project-tag">Google API</span>
-                        <span class="project-tag">Latex PDF</span>
-                        <span class="project-tag">FastAPI</span>
-                        <span class="project-tag">Google Cloud</span>
-                        <span class="project-tag">Serverless</span>
+                        <span class="project-tag">Spring Boot 4.1</span>
+                        <span class="project-tag">Spring AI (MCP)</span>
+                        <span class="project-tag">Angular 22</span>
+                        <span class="project-tag">WebSocket</span>
+                        <span class="project-tag">Playwright</span>
                     </div>
                     <div class="project-links">
-                        <span class="project-link nda-link">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                            </svg>
-                            NDA
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-card reveal">
-                <div class="project-image" style="background: linear-gradient(135deg, rgba(114, 47, 55, 0.5), rgba(212, 162, 78, 0.12));">
-                    <div class="project-logo-row">
-                        <img class="logo-spring" src="assets/img/spring-mono-ivory.svg" alt="Spring logo">
-                        <img class="logo-micronaut" src="assets/img/micronaut-mono-ivory.svg" alt="Micronaut logo">
-                        <img class="logo-quarkus" src="assets/img/quarkus-mono-ivory.svg" alt="Quarkus logo">
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">Microservice Framework Comparative Analysis</h3>
-                    <p class="project-description">
-                        Master's thesis research implementing microservice architectures in Spring Boot, Micronaut, and Quarkus.
-                        Comprehensive comparison across performance metrics, documentation quality, and community support.
-                        Published scientific paper demonstrating microservice application in geodesy domain.
-                    </p>
-                    <div class="project-tags">
-                        <span class="project-tag">Research</span>
-                        <span class="project-tag">Spring Boot</span>
-                        <span class="project-tag">Micronaut</span>
-                        <span class="project-tag">Quarkus</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Novke/SpringMicroservices" class="project-link code-link" target="_blank">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                            </svg>
-                            Spring
-                        </a>
-                        <a href="https://github.com/Novke/MicronautMicroservices" class="project-link code-link" target="_blank">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                            </svg>
-                            Micronaut
-                        </a>
-                        <a href="https://github.com/Novke/QuarkusMicroservices" class="project-link code-link" target="_blank">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                            </svg>
-                            Quarkus
-                        </a>
-                        <a href="https://www.researchgate.net/publication/390076093_On_the_Applicability_of_Microservice_Architecture_in_Geodetic_Company" class="project-link website-link" target="_blank">
+                        <a href="https://gfs.trif.rs" class="project-link website-link" target="_blank" rel="noopener">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
                             </svg>
-                            Publication
+                            gfs.trif.rs
                         </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-card reveal">
-                <div class="project-image" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.28), rgba(114, 47, 55, 0.4));">
-                    <img class="project-logo" src="assets/img/mk-coat-of-arms-mono-ivory.svg" alt="Ministry of Finance of North Macedonia emblem">
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">IFMIS</h3>
-                    <p class="project-description">
-                        Enterprise budget planning and execution system for the Ministry of Finance, built with Saga / Yotta.
-                        Team collaboration on a large-scale project following Agile sprints and company standards, covering the full
-                        lifecycle: backend design, database architecture, automated testing, containerization, and deployment.
-                    </p>
-                    <div class="project-tags">
-                        <span class="project-tag">Enterprise</span>
-                        <span class="project-tag">Spring Boot</span>
-                        <span class="project-tag">MS SQL Server</span>
-                        <span class="project-tag">Agile</span>
-                    </div>
-                    <div class="project-links">
-                        <span class="project-link nda-link">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                            </svg>
-                            NDA
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-
-
-            <div class="project-card reveal">
-                <div class="project-image" style="background: linear-gradient(135deg, rgba(114, 47, 55, 0.42), rgba(212, 162, 78, 0.15));">
-                    <div class="project-logo-row is-quad">
-                        <img class="logo-aws" src="assets/img/aws-mono-ivory.svg" alt="Amazon Web Services logo">
-                        <img class="logo-azure" src="assets/img/azure-mono-ivory.svg" alt="Microsoft Azure logo">
-                        <img class="logo-gcp" src="assets/img/google-cloud-mono-ivory.svg" alt="Google Cloud logo">
-                        <img class="logo-hetzner" src="assets/img/hetzner-mono-ivory.svg" alt="Hetzner logo">
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">Cloud Provider Benchmark</h3>
-                    <p class="project-description">
-                        PhD research: an empirical, reproducible comparison of AWS, Azure, Google Cloud, and Hetzner across IaaS, CaaS,
-                        and FaaS, using one identical FastAPI app on ten targets. A 14-day automated campaign measured by a neutral test
-                        client and analyzed with non-parametric statistics. It even caught a confound that cut p95 latency by up to 156x.
-                    </p>
-                    <div class="project-tags">
-                        <span class="project-tag">AWS / Azure / GCP / Hetzner</span>
-                        <span class="project-tag">FastAPI</span>
-                        <span class="project-tag">k6</span>
-                        <span class="project-tag">DuckDB</span>
-                        <span class="project-tag">Statistics</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Novke/cloud-provider-benchmark" class="project-link code-link" target="_blank">
+                        <a href="https://github.com/Novke/GFSSystem" class="project-link code-link" target="_blank" rel="noopener">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
                             </svg>
                             View code
                         </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-image" style="background: linear-gradient(135deg, rgba(114, 47, 55, 0.45), rgba(212, 162, 78, 0.15));">
+                    <img class="project-logo" src="assets/img/geoput-mono-ivory.svg" alt="Geoput logo">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Geoput Business Platform 2.0</h3>
+                    <p class="project-description">
+                        Finance, contracts and project supervision for a surveying and engineering firm, owned end-to-end by me: requirements
+                        with the accountant and directors, a modular monolith with enforced boundaries (Java 25, Spring Boot 4.1, React 19),
+                        and a trial environment the client already uses.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Java 25</span>
+                        <span class="project-tag">Spring Boot 4.1</span>
+                        <span class="project-tag">PostgreSQL</span>
+                        <span class="project-tag">React 19</span>
+                        <span class="project-tag">ArchUnit</span>
+                    </div>
+                    <div class="project-links">
+                        <span class="project-link private-link">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            Private - client platform
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-image" style="background: linear-gradient(135deg, rgba(212, 162, 78, 0.18), rgba(114, 47, 55, 0.42));">
+                    <img class="project-logo" src="assets/img/icon-graduation-cap-ivory.svg" alt="Graduation cap icon" style="width: 76px; height: 76px;">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Triangl - Online Learning Platform</h3>
+                    <p class="project-description">
+                        A Belgrade education centre (~300 pupils) replacing its system step by step, starting with protected video lessons.
+                        I lead analysis, architecture and software: 14 bounded contexts, UI plans, Bunny Stream with watermarking and a
+                        Spring Modulith + Angular 22 foundation, with Bo&scaron;ko Kosi&cacute; on design and video.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Software Architecture</span>
+                        <span class="project-tag">Spring Modulith</span>
+                        <span class="project-tag">Angular 22</span>
+                        <span class="project-tag">Bunny Stream</span>
+                        <span class="project-tag">UI/UX</span>
+                    </div>
+                    <div class="project-links">
+                        <span class="project-link private-link">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            Client project, in progress
+                        </span>
                     </div>
                 </div>
             </div>
@@ -1580,9 +1579,9 @@
                 <div class="project-content">
                     <h3 class="project-title">Candidate Management Platform</h3>
                     <p class="project-description">
-                        A production recruiting platform used by paying clients (Spring Boot / Java 21 + Angular). Deep Workable ATS
-                        integration via OpenFeign, scheduled batch sync agents, HMAC-verified webhooks, and semantic skill search powered
-                        by a Neo4j knowledge graph alongside MySQL. Clients reach their own data through an API-key-secured public API.
+                        A production recruiting platform used by paying clients (Spring Boot / Java 21 + Angular) over ~180,000 candidates:
+                        deep Workable ATS integration, a Neo4j skill graph, LLM skill extraction on OpenAI or a self-hosted Gemma model, and
+                        an explainable matching engine that shortlists and sources candidates automatically.
                     </p>
                     <div class="project-tags">
                         <span class="project-tag">Spring Boot</span>
@@ -1604,7 +1603,7 @@
         </div>
 
         <div style="text-align: center; margin-top: 3rem;">
-            <a href="projects.html" class="btn btn-secondary">See All Projects</a>
+            <a href="projects" class="btn btn-secondary">See All Projects</a>
         </div>
     </section>
 

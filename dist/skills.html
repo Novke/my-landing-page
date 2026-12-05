@@ -374,20 +374,21 @@
             }
         }
     </style>
+    <script defer src="https://analytics.trif.rs/script.js" data-website-id="9fbc33d1-c56d-4f40-b0f8-1f7c87a1941d" data-domains="novica.trif.rs"></script>
 </head>
 <body>
     <!-- Navigation -->
     <nav>
         <div class="nav-container">
-            <a href="index.html" class="logo"><span style="color: var(--gold);">novica.trif</span><span style="color: var(--ivory);">kovic</span></a>
+            <a href="./" class="logo"><span style="color: var(--gold);">novica.trif</span><span style="color: var(--ivory);">kovic</span></a>
             <button class="menu-toggle" id="menuToggle">&#9776;</button>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="skills.html" class="active">Skills</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="publications.html">Research</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="./">Home</a></li>
+                <li><a href="./#about">About</a></li>
+                <li><a href="skills" class="active">Skills</a></li>
+                <li><a href="projects">Projects</a></li>
+                <li><a href="publications">Research</a></li>
+                <li><a href="./#contact">Contact</a></li>
             </ul>
         </div>
     </nav>
@@ -400,6 +401,53 @@
 
     <!-- Main Content -->
     <main>
+        <!-- Agentic Engineering -->
+        <section>
+            <div class="skill-category fade-in">
+                <h3>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8V4H8M6 8h12a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2zM2 14h2m16 0h2m-7-1v2m-6-2v2"/>
+                    </svg>
+                    Agentic Engineering
+                </h3>
+                <p>Shipping production software with many supervised AI agents: specs first, independent verification, human review before every merge.</p>
+                <div class="skill-grid">
+                    <div class="skill-item">
+                        <div class="skill-item-title">Multi-Agent Development</div>
+                        <div class="skill-item-desc">Many Claude Code agents in parallel, one branch and PR each</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">Spec-Driven Development</div>
+                        <div class="skill-item-desc">Design specs, slice plans and ADRs written before code</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">Claude Code Internals</div>
+                        <div class="skill-item-desc">stream-json protocol, hooks, permission modes, plugins, skills, subagents</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">MCP Servers</div>
+                        <div class="skill-item-desc">Spring AI and Python servers, OAuth / API keys, human-reviewed drafts</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">AI UI Testing</div>
+                        <div class="skill-item-desc">Claude subagents walking written scenarios with Playwright MCP</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">Agent Supervision Tooling</div>
+                        <div class="skill-item-desc">GitGud: progress, permission gates, cross-device take-over</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">Agent Safety</div>
+                        <div class="skill-item-desc">Production marks, fail-closed hooks, approvals only a person confirms</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">Claude Code Certificate</div>
+                        <div class="skill-item-desc">Claude Academy</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Backend Development -->
         <section>
             <div class="skill-category fade-in">
@@ -413,15 +461,15 @@
                 <div class="skill-grid">
                     <div class="skill-item">
                         <div class="skill-item-title">Spring Boot</div>
-                        <div class="skill-item-desc">Primary framework for enterprise applications</div>
+                        <div class="skill-item-desc">Primary framework, up to Spring Boot 4.1 / Spring Framework 7</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-item-title">Spring Framework</div>
-                        <div class="skill-item-desc">Core, Security, Data, Cloud</div>
+                        <div class="skill-item-desc">Core, Security, Data, Cloud, AI, Modulith</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-item-title">Java</div>
-                        <div class="skill-item-desc">Java 8-21, modern features</div>
+                        <div class="skill-item-desc">Java 8-25, modern features</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-item-title">REST API</div>
@@ -502,6 +550,14 @@
                         <div class="skill-item-desc">AWS, Azure, Google Cloud, Hetzner</div>
                     </div>
                     <div class="skill-item">
+                        <div class="skill-item-title">Terraform on AWS</div>
+                        <div class="skill-item-desc">VPC, RDS, ECR, ALB, ASG, Spot, SSM, CloudWatch</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">Tailscale</div>
+                        <div class="skill-item-desc">Private-network-only access to dev infrastructure</div>
+                    </div>
+                    <div class="skill-item">
                         <div class="skill-item-title">IaaS / CaaS / FaaS</div>
                         <div class="skill-item-desc">VMs, containers, serverless on each</div>
                     </div>
@@ -515,7 +571,7 @@
                     </div>
                     <div class="skill-item">
                         <div class="skill-item-title">Observability</div>
-                        <div class="skill-item-desc">Prometheus, Grafana, Loki, Alloy</div>
+                        <div class="skill-item-desc">Prometheus, Grafana, Loki, Alloy, OpenTelemetry / Tempo</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-item-title">Self-Managed VM</div>
@@ -603,7 +659,7 @@
                 <div class="skill-grid">
                     <div class="skill-item">
                         <div class="skill-item-title">LLM Integration</div>
-                        <div class="skill-item-desc">OpenAI, Claude, Azure OpenAI</div>
+                        <div class="skill-item-desc">OpenAI (function calling), Claude, Gemini</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-item-title">MCP</div>
@@ -615,11 +671,31 @@
                     </div>
                     <div class="skill-item">
                         <div class="skill-item-title">Face Recognition</div>
-                        <div class="skill-item-desc">RetinaFace, ArcFace, InsightFace</div>
+                        <div class="skill-item-desc">RetinaFace, ArcFace, ONNX Runtime (CUDA), tracking, video</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-item-title">Embeddings &amp; Vector DBs</div>
-                        <div class="skill-item-desc">pgvector, semantic search, RAG</div>
+                        <div class="skill-item-desc">pgvector (HNSW), Qdrant, bge-m3, semantic search</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">RAG &amp; Grounded Answers</div>
+                        <div class="skill-item-desc">Hybrid retrieval, verified citations, abstention, eval harness</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">Self-Hosted LLMs</div>
+                        <div class="skill-item-desc">Ollama, vLLM, Gemma 4, Qwen3, GPU-as-a-Service</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">Constrained Generation</div>
+                        <div class="skill-item-desc">JSON-schema decoding, context-window engineering</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">Model Evaluation</div>
+                        <div class="skill-item-desc">Cost / quality / latency comparison, golden sets</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">On-Device ML</div>
+                        <div class="skill-item-desc">Sentence embeddings in ONNX on Android</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-item-title">ML Workflow</div>
@@ -704,6 +780,14 @@
                         <div class="skill-item-desc">Real-dependency integration tests</div>
                     </div>
                     <div class="skill-item">
+                        <div class="skill-item-title">Playwright &amp; axe</div>
+                        <div class="skill-item-desc">End-to-end and accessibility tests in CI</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-title">ArchUnit</div>
+                        <div class="skill-item-desc">Module boundaries enforced as tests</div>
+                    </div>
+                    <div class="skill-item">
                         <div class="skill-item-title">Golden-File Testing</div>
                         <div class="skill-item-desc">Regression vs. real solved datasets</div>
                     </div>
@@ -767,7 +851,7 @@
                 <div class="skill-grid">
                     <div class="skill-item">
                         <div class="skill-item-title">Angular</div>
-                        <div class="skill-item-desc">Primary SPA framework, TypeScript</div>
+                        <div class="skill-item-desc">Primary SPA framework, up to Angular 22 with signals and NgRx SignalStore</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-item-title">React / React Native</div>
@@ -853,7 +937,7 @@
                     </div>
                     <div class="skill-item">
                         <div class="skill-item-title">Tauri</div>
-                        <div class="skill-item-desc">Rust + web cross-platform desktop</div>
+                        <div class="skill-item-desc">Rust + web apps for desktop and Android from one codebase</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-item-title">Media Pipelines</div>
